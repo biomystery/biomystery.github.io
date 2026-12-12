@@ -7,7 +7,8 @@ permalink: /blog/
 {% if site.posts.size > 0 %}
 <ul class="cards">
 {% for post in site.posts %}
-<li class="card"><span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
+<li class="card card-post">{% if post.image %}<a class="card-thumb" href="{{ post.url }}"><img src="{{ post.image }}" alt="" loading="lazy"></a>{% endif %}
+<span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
 <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
 {% if post.excerpt %}<p>{{ post.excerpt | strip_html | truncatewords: 40 }}</p>{% endif %}</li>
 {% endfor %}

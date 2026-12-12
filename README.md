@@ -19,13 +19,15 @@ Topics covered here:
 Posts are plain markdown files — style lives in `css/main.css` and `_layouts/`, so every post looks consistent without any per-post styling.
 
 - Create `_posts/YYYY-MM-DD-slug.md` with front matter: `layout: post`, `title`, `date`, and `permalink: /blog/slug/`.
-- **Post/asset convention:** if a post has no assets, it is just the plain markdown file. If it has assets (images, etc.), create a folder with exactly the same name as the post file (e.g. `_posts/2026-01-15-my-post/` next to `_posts/2026-01-15-my-post.md`), put the assets there, and cite them from that subfolder. This keeps each post portable — it reads correctly on GitHub, in an Obsidian vault, and on the site.
+- **Post/asset convention:** if a post has no assets, it is just the plain markdown file. If it has assets (images, etc.), they go in a folder with exactly the same name as the post file under `assets/posts/` (e.g. `assets/posts/2026-01-15-my-post/banner.webp` for `_posts/2026-01-15-my-post.md`) — Jekyll does not serve static files from inside `_posts/`, so the same-name folder lives under `assets/posts/` instead, keeping each post and its assets together as one portable unit.
+- **Banner/thumbnail:** add `image: /assets/posts/YYYY-MM-DD-slug/banner.webp` to the post's front matter. It renders as a banner at the top of the post and as a thumbnail on the blog index and home latest-posts cards. Posts without `image:` get a text-only card.
 - Push to `master`; GitHub Pages builds and deploys automatically.
 
 ## Repo structure
 
 ```
 _posts/          Blog posts (markdown, one file per post)
+assets/posts/    Per-post assets, same-name folder per post (banner images etc.)
 _pages/          Static pages: home, blog index, about, publications
 _layouts/        Page templates (default, home, page, post)
 _data/           Site data (navigation, global settings)
