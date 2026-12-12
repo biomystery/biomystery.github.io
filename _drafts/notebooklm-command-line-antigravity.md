@@ -8,21 +8,31 @@ I usually start a project the same way: a folder on my machine with the sources 
 
 [NotebookLM](https://notebooklm.google.com/) fits into this picture almost perfectly. It is great at turning a pile of sources into answers, infographics, and slide decks. There is just one problem: [NotebookLM](https://notebooklm.google.com/) lives in a web UI, and my agent cannot click. If the work happens in a project folder, I need [NotebookLM](https://notebooklm.google.com/) reachable from the command line.
 
-## The bridge: notebooklm-mcp-cli
+## The preferred way: just ask the agent
 
-The tool that made this work for me is [notebooklm-mcp-cli](https://pypi.org/project/notebooklm-mcp-cli/). One package gives you two faces:
+These days I do not install or configure anything by hand. I open the project folder in [Antigravity](https://antigravity.google/) and ask the agent to set up the connection for me:
+
+> Please link my [NotebookLM](https://notebooklm.google.com/) to this project. Install whatever you need, configure the [MCP](https://modelcontextprotocol.io/) connection, and verify it by listing my notebooks.
+
+That is the whole setup. The agent finds the bridge tool, installs it, writes the [MCP](https://modelcontextprotocol.io/) configuration for [Antigravity](https://antigravity.google/), and walks me through the one step it cannot do for me: authenticating with my Google account. A minute later, [NotebookLM](https://notebooklm.google.com/) is part of the project workspace.
+
+This is the part I want to show people. The interesting shift is not the specific tool — it is that "connect service X to my project" has become a prompt, not a procedure.
+
+## Under the hood: notebooklm-mcp-cli
+
+What the agent installs is [notebooklm-mcp-cli](https://pypi.org/project/notebooklm-mcp-cli/). One package gives you two faces:
 
 - `nlm` — a command-line interface for scripting [NotebookLM](https://notebooklm.google.com/) directly from your terminal
 - `notebooklm-mcp` — an [MCP](https://modelcontextprotocol.io/) server, so an agent in [Antigravity](https://antigravity.google/) (or Claude Code, Cursor, and others) can call [NotebookLM](https://notebooklm.google.com/) as a set of tools
 
-Install and wire it into [Antigravity](https://antigravity.google/):
+If you prefer to do it manually — or want to see exactly what the agent is doing on your behalf — the commands are:
 
 ```bash
 uv tool install notebooklm-mcp-cli
 nlm setup add antigravity
 ```
 
-The setup command writes the [MCP](https://modelcontextprotocol.io/) configuration for you — no manual JSON editing.
+The setup command writes the [MCP](https://modelcontextprotocol.io/) configuration for you — no manual JSON editing. Either way, you end up in the same place; asking the agent is simply the path I recommend now.
 
 ## First connection
 
