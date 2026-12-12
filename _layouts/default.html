@@ -1,17 +1,33 @@
-{% include header.html %}
-    {% include title-group.html %}
-    <main>
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    {% for post in paginator.posts %}
-                        {% include tile.html %}
-                    {% endfor %}
-
-                    {% include pagination.html %}
-                </div>
-            </div>
-        </div>
-    </main>
-
-{% include footer.html %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}Frank Cheng</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/main.css">
+<link rel="alternate" type="application/rss+xml" title="Frank Cheng" href="/feed.xml">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Frank Cheng<span class="dot">.</span></a>
+<nav class="main">
+{% for item in site.data.nav.main %}<a href="{{ item.url }}"{% if page.url == item.url or page.url == item.url | append: '/' %} class="active"{% endif %}>{{ item.text }}</a>
+{% endfor %}</nav>
+</div></header>
+<main><div class="wrap{% if page.reading %} reading{% endif %}">
+{{ content }}
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© {{ site.time | date: '%Y' }} Frank Cheng · {{ site.footer_text }}</div>
+<nav>
+<a href="https://github.com/biomystery">GitHub</a>
+<a href="https://www.linkedin.com/in/biomystery">LinkedIn</a>
+<a href="/feed.xml">RSS</a>
+</nav>
+</div></footer>
+</body>
+</html>

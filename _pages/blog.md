@@ -1,19 +1,17 @@
 ---
-layout: inner2
+layout: page
 title: Blog
 permalink: /blog/
 ---
 
 {% if site.posts.size > 0 %}
-<ul class="post-list">
+<ul class="cards">
 {% for post in site.posts %}
-  <li>
-    <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
-    <a href="{{ post.url }}">{{ post.title }}</a>
-    {% if post.excerpt %}<p>{{ post.excerpt | strip_html | truncatewords: 40 }}</p>{% endif %}
-  </li>
+<li class="card"><span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
+<h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
+{% if post.excerpt %}<p>{{ post.excerpt | strip_html | truncatewords: 40 }}</p>{% endif %}</li>
 {% endfor %}
 </ul>
 {% else %}
-<p>Notes on data platforms, agentic AI in biotech, and personal AI systems — first post coming soon.</p>
+<div class="empty">Notes on data platforms, agentic AI in biotech, and personal AI systems — first post coming soon.</div>
 {% endif %}

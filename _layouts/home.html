@@ -1,0 +1,34 @@
+---
+layout: default
+---
+<section class="hero">
+<p class="eyebrow">Director of Data Science · San Diego</p>
+<h1>Frank Cheng builds <span class="gradient-text">data platforms &amp; agentic AI</span> for biotech.</h1>
+<p class="lede">{{ content | strip_html | strip_newlines }}</p>
+<ul class="chips">
+<li>biophysics</li><li>systems biology</li><li>bioinformatics</li>
+<li>computational biology</li><li>data platforms</li><li>agentic AI</li><li>personal AI systems</li>
+</ul>
+<p><a class="btn" href="/blog/">Read the blog</a><a class="btn ghost" href="/about/">About</a></p>
+</section>
+
+<h2>Selected work</h2>
+<ul class="cards">
+<li class="card"><h3><a href="https://github.com/biomystery/claude-skills">claude-skills</a></h3>
+<p>Reusable Claude Code skills for repeatable workflows.</p></li>
+<li class="card"><h3><a href="https://github.com/lolipopai/yet-another-gtd-in-muse">yet-another-gtd-in-muse</a></h3>
+<p>A GTD task dashboard built with an AI agent — personal AI systems in practice.</p></li>
+<li class="card"><h3><a href="https://github.com/biomystery/atacCNV">atacCNV</a></h3>
+<p>Copy-number variation calling from ATAC-seq data.</p></li>
+</ul>
+
+{% if site.posts.size > 0 %}
+<h2>Latest posts</h2>
+<ul class="cards">
+{% for post in site.posts limit: 5 %}
+<li class="card"><span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
+<h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
+{% if post.excerpt %}<p>{{ post.excerpt | strip_html | truncatewords: 40 }}</p>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}

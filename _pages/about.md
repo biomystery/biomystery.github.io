@@ -1,5 +1,6 @@
 ---
-layout: inner2
+layout: page
+reading: true
 title: About
 permalink: /about/
 ---
