@@ -19,7 +19,7 @@ body{margin:0;background:var(--background);color:var(--foreground);
 a{color:var(--primary-soft);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
-.reading{max-width:760px}
+.reading{max-width:1140px}
 header.site{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);
   background:color-mix(in srgb,var(--background) 86%,transparent);
   border-bottom:1px solid var(--border)}
