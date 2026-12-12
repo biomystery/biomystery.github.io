@@ -1,32 +1,20 @@
 ---
 layout: inner2
-title: Frank Cheng's personal website 
+title: Frank Cheng's personal website
 permalink: /
 ---
-<div class="container">
-  <br>
-<div id="carousel-example-generic" class="carousel slide" data-ride="carousel">
-  <ol class="carousel-indicators">
-    <li data-target="#carousel-example-generic" data-slide-to="0" class="active"></li>
-    <li data-target="#carousel-example-generic" data-slide-to="1"></li>
-</ol>
-    
-  <div class="carousel-inner" role="listbox">
-    <div class="item active">
-      <img src="/images/s-hiv.gif" alt="First slide" width="460"> 
-    </div>
-    <div class="item">
-      <img src="/images/c-hiv.gif" alt="Second slide" width="460"> 
-    </div>
-</div>
-    
-  <a class="left carousel-control" href="#carousel-example-generic" role="button" data-slide="prev">
-    <span class="icon-prev" aria-hidden="true"></span>
-    <span class="sr-only">Previous</span>
-  </a>
-  <a class="right carousel-control" href="#carousel-example-generic" role="button" data-slide="next">
-    <span class="icon-next" aria-hidden="true"></span>
-    <span class="sr-only">Next</span>
-  </a>
-</div>
-</div>
+
+Frank Cheng — Director of Data Science at Sonoma Biotherapeutics, San Diego. Background in biophysics, systems biology, bioinformatics, and computational biology. I build data platforms and agentic AI systems for biotech, and personal AI systems for everything else. Notes written in public.
+
+{% if site.posts.size > 0 %}
+## Latest posts
+
+<ul class="post-list">
+{% for post in site.posts limit: 5 %}
+  <li>
+    <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
+    <a href="{{ post.url }}">{{ post.title }}</a>
+  </li>
+{% endfor %}
+</ul>
+{% endif %}

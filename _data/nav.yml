@@ -1,5 +1,6 @@
 main:
     - { url: '/', text: 'main'}
+    - { url: '/blog', text: 'Blog' }
     - { url: '/project', text: 'Projects' }
     - { url: '/publication', text: 'Publication' }
     - { url: '/about', text: 'About' }

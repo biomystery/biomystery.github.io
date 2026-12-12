@@ -300,3 +300,67 @@ pre {
         line-height: 35px;
     }
 }
+
+/* --- 2026 refresh: LolipopAI palette (navy/teal + pink accent), content/style separation --- */
+$brand-navy: #003366;
+$brand-blue: #005CAB;
+$brand-teal: #0E7C7B;
+$brand-pink: #ff009d;
+$ink: #2b2f36;
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: $ink;
+    font-size: 17px;
+    line-height: 1.65;
+}
+h1, h2, h3, h4, h5, h6 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 650;
+    color: $brand-navy;
+    margin-top: 1.6em;
+    margin-bottom: 0.6em;
+}
+a { color: $brand-blue; }
+a:hover { color: $brand-pink; }
+::selection { background: $brand-teal; color: #fff; }
+
+nav.navbar-inverse {
+    background-color: $brand-navy;
+    border-color: darken($brand-navy, 6%);
+    .navbar-brand i { color: $brand-pink; }
+    .navbar-nav > li > a { color: #d7e6f5; }
+    .navbar-nav > li > a:hover { color: #fff; }
+}
+
+article .container, .post .container { max-width: 860px; }
+.post-content, article p { max-width: 720px; }
+img { max-width: 100%; height: auto; }
+code, pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+}
+pre {
+    background: #f4f7fa;
+    border: 1px solid #e1e9f0;
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+}
+code { background: #eef4f8; border-radius: 4px; padding: 1px 5px; }
+pre code { background: transparent; padding: 0; }
+blockquote {
+    border-left: 3px solid $brand-teal;
+    color: #55606c;
+    padding-left: 16px;
+    margin-left: 0;
+}
+
+.post-header h1 { margin-top: 40px; }
+.post-meta { color: #7a8794; font-size: 0.9em; margin-bottom: 24px; }
+.post-back { margin-top: 48px; }
+.post-list { list-style: none; padding-left: 0; }
+.post-list li { margin-bottom: 22px; }
+.post-list .post-meta { margin-right: 10px; margin-bottom: 0; }
+.post-list p { color: #55606c; margin: 4px 0 0; }
+
