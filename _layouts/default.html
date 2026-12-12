@@ -8,6 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
+if(t!=="dark"&&t!=="light"){var hr=new Date().getHours();t=(hr>=19||hr<7)?"dark":"light"}
+document.documentElement.setAttribute("data-theme",t);
+document.documentElement.style.colorScheme=t;})();
+</script>
 <link rel="stylesheet" href="/css/main.css">
 <link rel="alternate" type="application/rss+xml" title="Frank Cheng" href="/feed.xml">
 </head>
@@ -17,6 +23,7 @@
 <nav class="main">
 {% for item in site.data.nav.main %}<a href="{{ item.url }}"{% if page.url == item.url or page.url == item.url | append: '/' %} class="active"{% endif %}>{{ item.text }}</a>
 {% endfor %}</nav>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle day/night view"></button>
 </div></header>
 <main><div class="wrap{% if page.reading %} reading{% endif %}">
 {{ content }}
@@ -29,5 +36,16 @@
 <a href="/feed.xml">RSS</a>
 </nav>
 </div></footer>
+<script>
+(function(){var b=document.getElementById("theme-toggle");
+function label(){b.textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀ Day":"☾ Night"}
+label();
+b.addEventListener("click",function(){
+var t=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+document.documentElement.setAttribute("data-theme",t);
+document.documentElement.style.colorScheme=t;
+try{localStorage.setItem("theme",t)}catch(e){}
+label();});})();
+</script>
 </body>
 </html>
