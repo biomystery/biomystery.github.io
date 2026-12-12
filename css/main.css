@@ -82,5 +82,8 @@ footer.site a:hover{color:var(--primary)}
 /* Post banner + card thumbnails */
 .post-banner{display:block;width:100%;aspect-ratio:21/9;max-height:300px;object-fit:cover;
   border-radius:16px;border:1px solid var(--border);margin:18px 0 30px}
-.card-thumb{display:block;margin:-22px -24px 18px;border-radius:16px 16px 0 0;overflow:hidden}
+.card-post{display:flex;gap:20px;align-items:flex-start}
+.card-body{flex:1;min-width:0}
+.card-thumb{flex:0 0 144px;width:144px;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
 .card-thumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+@media (max-width:560px){.card-thumb{flex-basis:96px;width:96px}.card-post{gap:14px}}
