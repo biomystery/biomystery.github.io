@@ -1,5 +1,7 @@
 # biomystery.github.io
 
+**Live site: [biomystery.github.io](https://biomystery.github.io/)** · [Blog](https://biomystery.github.io/blog/) · [About](https://biomystery.github.io/about/) · [Publications](https://biomystery.github.io/publication/)
+
 Frank Cheng's personal site and blog — data platforms, agentic AI in biotech, and personal AI systems. Jekyll on GitHub Pages; posts are plain markdown, style lives in `css/main.css` and `_layouts/`.
 
 ## Writing a post
