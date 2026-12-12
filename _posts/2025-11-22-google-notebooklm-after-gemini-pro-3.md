@@ -11,11 +11,11 @@ I've been using [NotebookLM](https://notebooklm.google.com/) since it first came
 
 That changed after [Gemini Pro 3](https://blog.google/products-and-platforms/products/gemini/gemini-3-gemini-app/) was integrated. The improvement is noticeable—and surprisingly practical.
 
-Recently I uploaded a deck of my own slides into NotebookLM, and it generated a clean, well-structured infographic from the material. The layout, hierarchy, and visual flow were better than I expected. It actually captured the main message and organized it in a way that's easy to share.
+Recently I uploaded a deck of my own slides into [NotebookLM](https://notebooklm.google.com/), and it generated a clean, well-structured infographic from the material. The layout, hierarchy, and visual flow were better than I expected. It actually captured the main message and organized it in a way that's easy to share.
 
 I also tried the new slide deck generation feature. The result was impressive: clear structure, coherent narrative, and polished formatting. It's not perfect, but it's getting close to something you could use as a first draft for real presentations.
 
-If you haven't revisited NotebookLM in a while, it's worth another look. With Gemini Pro 3 behind it, the tool feels much more capable—especially for turning dense content into visual summaries and presentation-ready material.
+If you haven't revisited [NotebookLM](https://notebooklm.google.com/) in a while, it's worth another look. With [Gemini Pro 3](https://blog.google/products-and-platforms/products/gemini/gemini-3-gemini-app/) behind it, the tool feels much more capable—especially for turning dense content into visual summaries and presentation-ready material.
 
 I'm curious how others are using it now. Have you tried the infographic or slide deck generation yet?
 
