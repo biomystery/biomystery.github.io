@@ -9,7 +9,7 @@ image: /assets/posts/2025-11-22-google-notebooklm-after-gemini-pro-3/banner.webp
 
 I've been using [NotebookLM](https://notebooklm.google.com/) since it first came out, and honestly, I wasn't impressed at first. It felt like a fun experiment, but not something I would rely on for real work.
 
-That changed after [Gemini Pro 3](https://gemini.google.com/) was integrated. The improvement is noticeable—and surprisingly practical.
+That changed after [Gemini Pro 3](https://blog.google/products-and-platforms/products/gemini/gemini-3-gemini-app/) was integrated. The improvement is noticeable—and surprisingly practical.
 
 Recently I uploaded a deck of my own slides into NotebookLM, and it generated a clean, well-structured infographic from the material. The layout, hierarchy, and visual flow were better than I expected. It actually captured the main message and organized it in a way that's easy to share.
 
