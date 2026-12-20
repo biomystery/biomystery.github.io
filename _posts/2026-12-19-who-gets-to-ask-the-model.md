@@ -7,8 +7,6 @@ permalink: /blog/who-gets-to-ask-the-model/
 image: /assets/posts/2026-12-19-who-gets-to-ask-the-model/banner.webp
 ---
 
-![Who gets to ask the model](/assets/posts/2026-12-19-who-gets-to-ask-the-model/banner.webp)
-
 
 
 I was doing clinical data analysis. No design work, nothing dual-use in intent — just analysis. The 5.2 model I had been using had no problem with this work; it simply hit its spend limit. So I switched to Opus 5.5 — and immediately its safeguards flagged my session and handed me a weaker model, Opus 5, with the entire explanation given as one word: `[bio]`.
