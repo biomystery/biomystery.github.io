@@ -5,6 +5,7 @@ title: "Google NotebookLM after Gemini Pro 3 surprised me: Infographic + Slide d
 date: 2025-11-22
 permalink: /blog/google-notebooklm-after-gemini-pro-3/
 image: /assets/posts/2025-11-22-google-notebooklm-after-gemini-pro-3/banner.webp
+tags: [ai-tools, productivity]
 ---
 
 I've been using [NotebookLM](https://notebooklm.google.com/) since it first came out, and honestly, I wasn't impressed at first. It felt like a fun experiment, but not something I would rely on for real work.

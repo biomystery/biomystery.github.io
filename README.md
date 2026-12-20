@@ -21,6 +21,7 @@ Posts are plain markdown files — style lives in `css/main.css` and `_layouts/`
 - Create `_posts/YYYY-MM-DD-slug.md` with front matter: `layout: post`, `title`, `date`, and `permalink: /blog/slug/`.
 - **Post/asset convention:** if a post has no assets, it is just the plain markdown file. If it has assets (images, etc.), they go in a folder with exactly the same name as the post file under `assets/posts/` (e.g. `assets/posts/2026-01-15-my-post/banner.webp` for `_posts/2026-01-15-my-post.md`) — Jekyll does not serve static files from inside `_posts/`, so the same-name folder lives under `assets/posts/` instead, keeping each post and its assets together as one portable unit.
 - **Banner/thumbnail:** add `image: /assets/posts/YYYY-MM-DD-slug/banner.webp` to the post's front matter. It renders as a banner at the top of the post and as a thumbnail on the blog index and home latest-posts cards. Posts without `image:` get a text-only card.
+- **Tags:** add `tags: [tag-one, tag-two]` to the front matter. Tags render as chips on the post and blog index and are grouped at `/blog/tags/`.
 - **Hyperlinks:** link the most important terms — tools, papers, projects — on each mention, for a richer format. Only important terms get links; link to the source/release post rather than a product homepage where applicable.
 - Push to `master`; GitHub Pages builds and deploys automatically.
 

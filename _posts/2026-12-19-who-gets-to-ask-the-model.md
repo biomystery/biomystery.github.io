@@ -5,6 +5,7 @@ title: "Who gets to ask the model?"
 date: 2026-12-19
 permalink: /blog/who-gets-to-ask-the-model/
 image: /assets/posts/2026-12-19-who-gets-to-ask-the-model/banner.webp
+tags: [ai-governance, research, frontier-models]
 ---
 
 

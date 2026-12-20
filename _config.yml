@@ -12,3 +12,8 @@ kramdown:
   auto_ids: true
   smart_quotes: lsquo,rsquo,ldquo,rdquo
 exclude: [README.md]
+giscus:
+  repo: biomystery/biomystery.github.io
+  repo_id: ""
+  category: Announcements
+  category_id: ""

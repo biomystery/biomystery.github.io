@@ -3,6 +3,26 @@ layout: default
 ---
 <p class="post-meta">{{ page.date | date: '%Y-%m-%d' }}</p>
 <h1 class="page-title">{{ page.title }}</h1>
+{% if page.tags %}<p class="tag-row">{% for tag in page.tags %}<a class="tag-chip" href="/blog/tags/#{{ tag }}">{{ tag }}</a>{% endfor %}</p>{% endif %}
 {% if page.image %}<img class="post-banner" src="{{ page.image }}" alt="">{% endif %}
 <article>{{ content }}</article>
+{% if site.giscus.repo_id and site.giscus.repo_id != "" %}
+<section class="comments">
+<script src="https://giscus.app/client.js"
+        data-repo="{{ site.giscus.repo }}"
+        data-repo-id="{{ site.giscus.repo_id }}"
+        data-category="{{ site.giscus.category }}"
+        data-category-id="{{ site.giscus.category_id }}"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+</script>
+</section>
+{% endif %}
 <p><a href="/blog/">← All posts</a></p>
