@@ -92,7 +92,7 @@ for ax, (title, metrics, unit) in zip(axes.flat, panels):
         if key == "lat": mult = "+68%"
         elif key == "ttft": mult = "+82%"
         else: mult = f"{b/a:.2f}×".replace("4.14", "4.1").replace("2.33", "2.3")
-        ax.annotate(mult, xy=(j, max(a, b) * 1.13), ha="center", va="bottom", fontsize=13, fontweight="bold", color=NAVY)
+        ax.annotate(mult, xy=(j, max(a, b) * (1.20 if unit.startswith("sec") else 1.13)), ha="center", va="bottom", fontsize=13, fontweight="bold", color=NAVY)
     if n > 1:
         ax.set_xticks(range(n)); ax.set_xticklabels([m[0] for m in metrics])
     else:
@@ -107,7 +107,7 @@ for ax, (title, metrics, unit) in zip(axes.flat, panels):
 fig.legend(handles=[Patch(color=NAVY, label=f"gemini-3.8-flash-n  ({n_flash} calls, Nov 11 – Dec 1)"),
                     Patch(color=GOLD, label=f"gemini-4-hydrogen  ({n_h4} calls, Dec 1 – Dec 18)")],
            loc="upper left", bbox_to_anchor=(0.035, 0.875), ncol=2, frameon=False, fontsize=10.5)
-header(fig, "Each Gemini 4 Hydrogen call cost far more than a 3.8 Flash call",
+header(fig, "Each Gemini 4 Hydrogen call carried far more tokens than a 3.8 Flash call",
        "Per-call averages from my local agy logs: 4.1× uncached input, 2.3× cached input, 2.55× output — and slower responses.")
 fig.text(0.5, 0.018, "Source: ~/.gemini/antigravity-cli/conversations/*.db, per-call gen_metadata records. Bold values above each pair = change from Flash to Hydrogen.",
          ha="center", fontsize=9, color=MUTED)
@@ -174,10 +174,10 @@ ax.axvline(xm, color=MUTED, ls=":", lw=1.2)
 ax.text(xm - 0.15, 64.5, "Nov 30: Gemini 3.8 Flash removed\nfrom personal plans", ha="right", va="top", fontsize=9.3, color=MUTED)
 
 xi = idx["10ef3e88"]
-ax.annotate("Dec 1: mid-thread switch\n16 Flash → 40 Hydrogen calls", xy=(xi, 3.0), xytext=(xi - 1.9, 12.5),
+ax.annotate("Dec 1: mid-thread switch\n16 Flash → 40 Hydrogen calls", xy=(xi - 0.1, 3.2), xytext=(xi - 2.6, 15.5),
             fontsize=9.2, color=BLUE, ha="center", arrowprops=dict(arrowstyle="->", color=BLUE, lw=1))
 xb1 = idx["baeebde0"]
-ax.annotate("Dec 3: 32 prompts, 159 calls, 32.85M tokens\n— no 429 logged (see note)", xy=(xb1, 36.0), xytext=(xb1 - 0.6, 41.8),
+ax.annotate("Dec 3: 32 prompts, 159 calls, 32.85M tokens\n— no 429 logged (see note)", xy=(xb1 - 0.36, 33.2), xytext=(xb1 - 1.3, 41.8),
             fontsize=9.0, color="#7a5907", ha="center", arrowprops=dict(arrowstyle="->", color=GOLD, lw=1))
 x15, x16 = idx["386af9cf"], idx["a1da8ba6"]
 ax.text(x16 - 1.2, 47.0, "Dec 15–18: 2 sessions · 12 user prompts\n156 calls · 32.06M prompt tokens\non Hydrogen (High)",
@@ -199,7 +199,7 @@ handles = [Patch(color=NAVY, label="gemini-3.8-flash-n"), Patch(color=BLUE, labe
            Line2D([], [], marker="o", markerfacecolor=SURFACE, markeredgecolor=MUTED, color="none", ms=7, label="empty conversation (0 steps)")]
 ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.005, 0.90), frameon=False, fontsize=9.2)
 fig.tight_layout(rect=(0.01, 0.06, 0.99, 0.87))
-header(fig, "318 Flash calls in one session, no lockout — then 12 prompts on Hydrogen hit the weekly ceiling",
+header(fig, "579 Flash calls across 9 sessions, no lockout — then 429s from Dec 18 19:13 PT to the Dec 21 11:58 PT reset",
        "Prompt tokens per saved agy session, Nov 11 – Dec 21, 2026. The lockout began Fri Dec 18 19:13 PT and lasted until Mon Dec 21 11:58 PT.")
 fig.text(0.035, 0.04, "Bar height = sum of uncached + cached input tokens per session (gen_metadata). Tick labels = session last-modified time, PT.",
          ha="left", fontsize=8.8, color=MUTED)
@@ -244,7 +244,7 @@ style_ax(ax)
 ax.legend(loc="upper left", bbox_to_anchor=(0.0, 0.955), frameon=True, framealpha=0.95, edgecolor=BORDER, fontsize=9.7)
 fig.tight_layout(rect=(0.01, 0.04, 0.99, 0.87))
 header(fig, "Hydrogen let context climb to 482k; Flash compacted at 256k",
-       "Every agent step re-sends the whole context, so calls above 256k re-send tokens Flash would already have compacted away.")
+       "Every agent step re-sends the whole context, so calls above 256k re-send tokens Flash would likely already have compacted away.")
 fig.text(0.5, 0.018, "Context per call = uncached + cached input tokens (gen_metadata). The later 429 (Fri Dec 18 19:13 PT) was the Google AI Pro weekly ceiling.",
          ha="center", fontsize=9, color=MUTED)
 frame(fig)
