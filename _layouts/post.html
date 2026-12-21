@@ -6,6 +6,14 @@ layout: default
 {% if page.tags %}<p class="tag-row">{% for tag in page.tags %}<a class="tag-chip" href="/blog/tags/#{{ tag }}">{{ tag }}</a>{% endfor %}</p>{% endif %}
 {% if page.image %}<img class="post-banner" src="{{ page.image }}" alt="">{% endif %}
 <article>{{ content }}</article>
+{% if page.contributions %}
+<section class="contributions">
+<h2>Contributions</h2>
+<ul>
+{% for c in page.contributions %}<li><strong>{{ c.role }}:</strong> {{ c.name }}</li>
+{% endfor %}</ul>
+</section>
+{% endif %}
 {% if site.giscus.repo_id and site.giscus.repo_id != "" %}
 <section class="comments">
 <script src="https://giscus.app/client.js"
