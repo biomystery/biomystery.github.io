@@ -35,6 +35,10 @@ Across all 19 saved conversations on my machine (Nov 11 – Dec 21, 2026), the b
 
 One conversation on December 1 literally straddled the deprecation cutoff mid-thread: its first 16 LLM calls executed on `gemini-3.8-flash-n`, and call 17 silently shifted onto `gemini-4-hydrogen`.
 
+![Per-call averages for gemini-3.8-flash-n versus gemini-4-hydrogen: uncached input, cached input, output tokens, and latency / time to first token](assets/01-flash-vs-model4-per-call.png)
+
+*Figure 1. Average cost per LLM call, from the per-call records in my local `agy` session databases. Moving from `gemini-3.8-flash-n` to `gemini-4-hydrogen`, uncached input per call rose 4.1×, cached input 2.3×, and output 2.55×; average latency rose 68% and time to first token 82%.*
+
 ## What actually drained my quota this week
 
 When an automated `agy -p` run failed on Monday morning, December 21 at 09:58 PT with:
@@ -65,6 +69,10 @@ Total work for the entire week: **12 user prompts** (156 LLM calls, 32.06M total
 
 Even more telling: six seconds after hitting the 429 on Friday night, I ran `/model` and switched to `Gemini Helium (High)`. Retrying at 19:13:51 and 19:14:13 PT returned the exact same `Resets in 64h44m13s` lockout. **Hydrogen and Helium draw from the same weekly quota bucket.**
 
+![All 19 saved agy sessions from Nov 11 to Dec 21, 2026, showing prompt tokens per session, the Nov 30 Flash removal, the Dec 1 mid-thread switch, and the Dec 18 weekly-ceiling lockout](assets/03-session-timeline-and-lockout.png)
+
+*Figure 2. Every saved `agy` session, colored by model, with bar height equal to the session's total prompt tokens (uncached + cached input). The November Flash sessions include a 318-call marathon with no rate limit. In the Gemini 4 era, the two Dec 15–18 sessions (12 user prompts, 156 calls, 32.06M prompt tokens on Hydrogen High) were followed by the first 429 on Fri Dec 18 at 19:13 PT, and every later attempt through Mon Dec 21 at 09:58 PT hit the same lockout ending Mon Dec 21 at 11:58 PT.*
+
 ## Five reasons Model 4 burns through quota so fast
 
 Combining the local telemetry with [9to5Google's coverage of the November 30 removal](https://9to5google.com/2026/12/01/google-antigravity-argon-flash/), [Antigravity's model docs](https://antigravity.google/docs/models/), [Antigravity's plan docs](https://antigravity.google/docs/plans/), and [December 2026 developer forum reports](https://discuss.ai.google.dev/t/gemini-usage-quota-is-being-consumed-so-quickly/216601), five factors stack on top of each other:
@@ -80,6 +88,10 @@ On November 30, 2026, Google removed Gemini 3.8 Flash and Gemini 4 Argon from pe
 ### 3. A 2× larger context cap invites quadratic token burn
 
 `gemini-3.8-flash-n` capped context at 256,000 tokens, forcing compaction before trajectories got out of hand. `gemini-4-hydrogen` doubled the ceiling to 512,000 tokens. In an agentic loop where every tool call re-sends the entire conversation history, doubling the context ceiling does not double token consumption — it multiplies it. In my December 16–18 session, 8 user prompts fanned out into 114 model calls, 22 of which carried more than 400,000 tokens of context each.
+
+![Per-call context size for the Nov 13 Flash marathon and the Dec 16–18 Hydrogen High session, with dashed lines at the 256k and 512k context caps](assets/02-context-growth-quadratic-burn.png)
+
+*Figure 3. Context sent on each LLM call (uncached + cached input). The Nov 13 Flash session climbed slowly, peaked at 255,541 tokens just under its 256k cap, compacted once, and ran on to 318 calls. The Dec 16–18 Hydrogen session climbed much faster toward its 512k cap, reaching 481,935 tokens; 64 of its 114 calls ran above 200k context and 22 above 400k.*
 
 ### 4. `High` thinking effort multiplies output and tool-loop burn
 
