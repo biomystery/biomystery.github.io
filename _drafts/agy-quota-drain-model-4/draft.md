@@ -11,7 +11,7 @@ For three weeks in November, [Google Antigravity](https://antigravity.google/) (
 
 Then Google removed Gemini 3.8 Flash from personal plans on November 30, and my CLI moved onto the Gemini 4 line (`gemini-4-hydrogen`). Within two weeks, the tool felt completely different: a handful of interactive turns, and suddenly `agy` was throwing `HTTP 429 RESOURCE_EXHAUSTED` with a multi-day lockout.
 
-It is easy to chalk that up to "Google silently slashed free quota." Maybe they did — Google does not publish token budgets for Antigravity. Before guessing, I parsed my own local `agy` SQLite session databases (`~/.gemini/antigravity-cli/conversations/*.db`) and CLI logs (`log/cli-*.log`) from November 11 through December 21, 2026, and cross-referenced them with [Google's Antigravity documentation](https://antigravity.google/docs/plans/) and community reports.
+It is easy to chalk that up to "Google silently slashed Pro quota." Maybe they did — Google does not publish token budgets for Antigravity. Before guessing, I parsed my own local `agy` SQLite session databases (`~/.gemini/antigravity-cli/conversations/*.db`) and CLI logs (`log/cli-*.log`) from November 11 through December 21, 2026, and cross-referenced them with [Google's Antigravity documentation](https://antigravity.google/docs/plans/) and community reports.
 
 The logs tell a sharper story. The sudden drain is not one bug — it is five compounding mechanisms hitting at once.
 
@@ -71,11 +71,11 @@ Combining the local telemetry with [9to5Google's coverage of the November 30 rem
 
 ### 1. The cheap workhorse model is gone on personal plans
 
-On November 30, 2026, Google removed Gemini 3.8 Flash and Gemini 4 Argon from personal Antigravity plans to consolidate capacity around Gemini 4 Neon (and reset quotas on December 1 and December 5 as weekly active users hit 5 million, per [LimitDex's tracking](https://limitdex.com/antigravity-usage-limits)). According to [Antigravity's model availability matrix](https://antigravity.google/docs/models/), `Gemini 3.8 Flash` is now Enterprise-only. Personal Free and Google AI Plus accounts are left with `Gemini Helium` and `Gemini Hydrogen` — both heavier Gemini 4-generation reasoning models with higher per-token quota weight than Flash.
+On November 30, 2026, Google removed Gemini 3.8 Flash and Gemini 4 Argon from personal Antigravity plans to consolidate capacity around Gemini 4 Neon (and reset quotas on December 1 and December 5 as weekly active users hit 5 million, per [LimitDex's tracking](https://limitdex.com/antigravity-usage-limits)). According to [Antigravity's model availability matrix](https://antigravity.google/docs/models/), `Gemini 3.8 Flash` is now Enterprise-only. Personal plans — including my **Google AI Pro** account — are left with `Gemini Helium` and `Gemini Hydrogen`, both heavier Gemini 4-generation reasoning models with higher per-token quota weight than Flash.
 
-### 2. Free / Plus accounts only refresh weekly — not every 5 hours
+### 2. Even Google AI Pro has a hard weekly ceiling behind its 5-hour refresh
 
-Many users assume Antigravity resets every 5 hours because paid [Google AI Pro ($20/mo) and Ultra ($100–$200/mo)](https://antigravity.google/docs/plans/) plans do. Free and Google AI Plus accounts do not: their baseline quota refreshes **weekly**. Once you exhaust the weekly bucket on a heavy Thursday or Friday session, you are locked out until the 7-day timer expires, which makes subsequent attempts look like "one turn killed my quota."
+[Google's Antigravity plans page](https://antigravity.google/docs/plans/) advertises 5-hour quota refreshes for Google AI Pro ($20/mo) and Ultra ($100–$200/mo) — *up to a weekly limit*. That second clause is easy to miss until you hit it. Even on my Google AI Pro account, once two heavy Model 4 sessions exhausted the weekly ceiling by Friday night, the 5-hour refresh stopped helping: I was locked out for nearly three days (`64h44m45s`) until the 7-day timer expired, which made Monday morning's attempt look like "one turn killed my quota."
 
 ### 3. A 2× larger context cap invites quadratic token burn
 
@@ -94,7 +94,7 @@ Even per individual call, `gemini-4-hydrogen` used **4.1×** as many uncached in
 To keep this honest, here is what my local telemetry does **not** record:
 
 - **Google's internal quota weights.** `agy` logs token counts locally, not the server-side quota-unit formula or the exact remaining percentage after each call (only the final 429 reset countdown is logged).
-- **Exact plan tier string.** The local logs record `authMethod=consumer` and a 64h44m reset timer that matches the weekly Free/Plus tier, rather than printing a literal plan name.
+- **Whether promotional vs. standard Pro quotas differ.** My account is on a 1-year Google AI Pro plan; local logs record `authMethod=consumer` and the `64h44m45s` weekly-cap lockout, without printing the exact billing SKU.
 - **Whether Google quietly tightened the weekly cap in mid-December.** Multiple [Google AI Developers Forum](https://discuss.ai.google.dev/t/severe-quota-drain-in-antigravity-google-ai-pro-both-gemini-and-claude-5h-weekly-limits-exhausted-in-minutes/214682) and [DEV Community](https://dev.to/its-tahir/antigravity-said-individual-quota-reached-so-i-mapped-the-quota-for-every-plan-and-tested-agys-257b) reports allege December quota reductions, but without published numbers, that remains unconfirmed by Google.
 
 ## Practical changes that actually save quota
@@ -104,7 +104,7 @@ Until Google restores a lightweight Flash-class tier for personal plans or publi
 1. **Drop reasoning effort from `High` to `Medium` (or `Low`) by default.** Reserve `--effort high` / `xhigh` for genuinely hard architectural or debugging turns, not routine file edits or summaries.
 2. **Test `Gemini Helium` at `Medium` (watch its default).** Google claims [Helium uses up to 30% less quota per task than Hydrogen](https://limitdex.com/antigravity-usage-limits), *but* [the docs note Helium defaults to `High` thinking](https://antigravity.google/docs/models/) — so explicitly set `--effort medium` or `--effort low` if you switch.
 3. **Run `/clear` aggressively before context crosses 150k–200k tokens.** Do not let an agentic session coast to 480k tokens across unrelated tasks; a fresh session with a 20-line handoff summary costs a fraction of re-sending 400k tokens 22 times.
-4. **Check `/usage` before launching headless batch runs.** On a weekly-refreshed plan, one heavy research session can wipe out the rest of the week for every other script sharing that account.
+4. **Check `/usage` before launching headless batch runs.** Because even Google AI Pro enforces a hard weekly cap behind its 5-hour refresh, one heavy research session can wipe out the rest of the week for every other script sharing that account.
 5. **Split workloads across tools.** If you need a fast, high-turn daily driver for routine edits and repo chores, do not burn a weekly Gemini 4 reasoning bucket on it — route heavy reasoning to the frontier model and routine loops to a cheaper or separately metered CLI.
 
 The broader lesson is the same one behind every opaque AI subscription right now: when a vendor removes a fast, cheap model and moves users onto a heavier default with twice the context ceiling and no per-turn cost meter, "a few turns" stops being a meaningful unit of work. Twelve user prompts can quietly become 156 model calls and 32 million tokens — and lock you out until Monday at 11:58 AM.

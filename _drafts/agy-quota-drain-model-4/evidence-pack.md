@@ -59,3 +59,6 @@
 | Plan pricing ($0 Free, $20 Pro, $100 Ultra 5×, $200 Ultra 20×), Varun Mohan Dec 1 & Dec 5 resets (5M WAU), Google's claim of 30% less quota per task for Helium vs Hydrogen | LimitDex (updated 2026-12-21) | https://limitdex.com/antigravity-usage-limits | 2026-12-21 |
 | Paid Pro users hitting 5h limit in <2h on Helium/Hydrogen `xhigh`; confirmation that `High`/`xhigh` thinking multiplies quota burn | Google AI Developers Forum | https://discuss.ai.google.dev/t/gemini-usage-quota-is-being-consumed-so-quickly/216601 | 2026-12-21 |
 | Community reports of severe December 2026 quota drain and opaque metering | Google AI Developers Forum & DEV Community | https://discuss.ai.google.dev/t/severe-quota-drain-in-antigravity-google-ai-pro-both-gemini-and-claude-5h-weekly-limits-exhausted-in-minutes/214682 ; https://dev.to/its-tahir/antigravity-said-individual-quota-reached-so-i-mapped-the-quota-for-every-plan-and-tested-agys-257b | 2026-12-21 |
+
+## Account tier update (2026-12-21)
+- Confirmed by author: account is a **1-year Google AI Pro** plan (not Free/Plus). Therefore, the `64h44m45s` lockout logged on Fri Dec 18 19:13:19 PT confirms that just 12 user prompts (156 LLM calls, 32.06M prompt tokens on `Gemini 4 Hydrogen (High)`) exhausted **Google AI Pro's weekly ceiling** behind its 5-hour refresh window.
