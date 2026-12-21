@@ -116,7 +116,7 @@ frame(fig)
 fig.savefig(os.path.join(OUT, "01-flash-vs-model4-per-call.png"), dpi=DPI)
 plt.close(fig)
 
-# ======================= Figure 2 (timeline) =======================
+# ======================= Figure 2 (timeline) -> 02-session-timeline-and-lockout.png =======================
 def pt(s):
     l = s["lmt"]
     if not l or l.startswith("0001"): return None
@@ -206,10 +206,10 @@ fig.text(0.035, 0.04, "Bar height = sum of uncached + cached input tokens per se
 fig.text(0.035, 0.018, "Note: the logs do not record remaining quota, so why the similarly large Dec 3 session logged no 429 (a quota reset, a different weekly window, or different metering) cannot be determined locally.",
          ha="left", fontsize=8.8, color=MUTED)
 frame(fig)
-fig.savefig(os.path.join(OUT, "03-session-timeline-and-lockout.png"), dpi=DPI)
+fig.savefig(os.path.join(OUT, "02-session-timeline-and-lockout.png"), dpi=DPI)
 plt.close(fig)
 
-# ======================= Figure 3 (context) =======================
+# ======================= Figure 3 (context) -> 03-context-growth.png =======================
 def ctx(cid):
     return [(c.get("f2", 0) or 0) + (c.get("f5", 0) or 0) for c in S[cid]["calls"]]
 fa, hb = ctx("f12b0d46"), ctx("a1da8ba6")
@@ -248,6 +248,6 @@ header(fig, "Hydrogen let context climb to 482k; Flash compacted at 256k",
 fig.text(0.5, 0.018, "Context per call = uncached + cached input tokens (gen_metadata). The later 429 (Fri Dec 18 19:13 PT) was the Google AI Pro weekly ceiling.",
          ha="center", fontsize=9, color=MUTED)
 frame(fig)
-fig.savefig(os.path.join(OUT, "02-context-growth-quadratic-burn.png"), dpi=DPI)
+fig.savefig(os.path.join(OUT, "03-context-growth.png"), dpi=DPI)
 plt.close(fig)
 print("wrote 3 figures to", OUT, "| cum flash", round(cum_f, 2), "cum hydrogen", round(cum_h, 2))
