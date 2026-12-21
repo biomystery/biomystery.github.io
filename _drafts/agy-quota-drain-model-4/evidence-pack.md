@@ -77,3 +77,9 @@ Notes:
 - Chart 3 dates are each session's last-modified timestamp converted from UTC to PT; the Dec 16–18 session's last modification is Dec 18 08:12 PT.
 - "0 rate limits" for the Flash era means no HTTP 429 / `RESOURCE_EXHAUSTED` appears in any Flash-era conversation record; CLI log files only exist from Dec 15 onward.
 - Draft images use relative paths (`assets/...`) inside `_drafts/agy-quota-drain-model-4/`. On publishing, move them to `assets/posts/YYYY-MM-DD-why-antigravity-drains-your-quota-in-a-dozen-turns/` and update the paths, per the README post/asset convention.
+
+## Chart restyle (2026-12-21)
+
+- Re-rendered all three figures with the blog's light-theme palette from `css/main.css`: background `#f8f9fa`, surface `#ffffff`, text `#212529`, muted text `#52585e`, border `#dfe5ea`, navy `#003366` (Flash), blue `#005CAB` (Dec 1 mixed session), gold `#b8860b` (Hydrogen). Lockout markers use `#9B2335`, since the site defines no error color. Font: Inter, the site's body font. Each figure sits on the light canvas with a subtle `#dfe5ea` border so it reads as a card in the site's dark mode too.
+- Titles now state each figure's conclusion. Figure 3 (`03-...`) gained light era shading and a footnote that the logs cannot explain why the large Dec 3 session logged no 429. Figure 2 (`02-...`) shades the region above Flash's 256k cap.
+- No data values changed; the same `agy_plot_data.json` export is used. `assets/plot_agy_quota.py` expects that numeric export next to itself (or as its first argument) and writes into the second argument directory.
