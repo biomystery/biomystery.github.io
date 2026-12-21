@@ -14,6 +14,6 @@ kramdown:
 exclude: [README.md]
 giscus:
   repo: biomystery/biomystery.github.io
-  repo_id: ""
+  repo_id: MDEwOlJlcG9zaXRvcnk1ODE4OTQ3Mg==
   category: Announcements
-  category_id: ""
+  category_id: DIC_kwDOSTkL1M4CA0jH
