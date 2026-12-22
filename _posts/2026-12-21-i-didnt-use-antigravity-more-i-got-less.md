@@ -60,6 +60,7 @@ If I had simply worked harder that week, the lockout would make sense. I hadn't.
 | Locked out | No | No | Yes, on day 5 |
 
 *Note.* Every column covers a seven-day window starting Monday at 11:58 a.m. PT. Typical = median of the 12 windows from August 31 to November 23. Busiest = the window starting September 7. Lockout week = the window starting December 14; its use stops on day 5 because I was locked out, and its prompt count excludes refused prompts. Prompt tokens include cached and uncached input. "No" means no quota error appears in my saved conversations.
+{: .note}
 
 By Friday I had sent half as many prompts as in a typical Flash week and used a quarter of the tokens of my busiest one. Figure 1 shows that this wasn't one odd comparison: I went past 39M tokens in 11 of the 13 Flash weeks without a recorded lockout.
 
@@ -70,6 +71,7 @@ By Friday I had sent half as many prompts as in a typical Flash week and used a 
 ![Bar chart of prompt tokens per seven-day window. Flash weeks range from 25 to 161 million tokens. The three Hydrogen weeks are 37, 41, and 39 million, and the last one ends in a lockout.](/assets/posts/2026-12-21-i-didnt-use-antigravity-more-i-got-less/02-session-timeline-and-lockout.png)
 
 *Note.* The dashed line marks the lockout week's total (39M). The window boundary is known only for the last bar, from the error countdown; earlier windows reuse the same weekday and time. The first two windows include Gemini 3.7 Flash.
+{: .note}
 
 ## The prompts weren't heavier either
 
@@ -91,6 +93,7 @@ The next suspect was the new model. Maybe Hydrogen simply uses more tokens to do
 | Input tokens | 1.56M | 1.35M | 0.9 |
 
 *Note.* Flash: 9,282 calls, September 2 to November 23. Hydrogen: 664 calls, November 30 to December 18. The periods differ in length, so the table shows averages, not totals. Per-prompt rows use only conversations that stayed on one model. The tasks differed, so this is not a controlled test. Ratio = Hydrogen divided by Flash.
+{: .note}
 
 Each Hydrogen call was bigger and slower, partly because it allows twice the context (512k tokens against 256k), so conversations grow longer before they are compacted. But it made half as many calls per prompt, and the two roughly cancel out. Heavier calls are real, but they don't explain the lockout.
 
@@ -120,6 +123,7 @@ The smaller allowance would matter less if I could still choose Flash. To see wh
 ![Horizontal bar chart of 560 prompts by task: notes and records 238, questions and advice 108, drafting and editing 90, reviewing and checking 49, tools and device setup 43, calendar, email, and files 32.](/assets/posts/2026-12-21-i-didnt-use-antigravity-more-i-got-less/04-flash-use-by-task.png)
 
 *Note.* *N* = 560 prompts, September 2 to November 23, 2026. Each prompt has one label, assigned by an AI agent that read it, so the split is approximate. Another 46 short replies, such as "done" or "sent," are left out. Dark bars are text work.
+{: .note}
 
 Almost nine in ten were ordinary text work: keeping notes, answering questions, drafting, and checking documents. Little of that seems to need a frontier model. I had stronger models in other tools the whole time, and I still kept bringing this work to Flash. It was good enough. That is my experience, not a benchmark.
 

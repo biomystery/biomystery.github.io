@@ -65,8 +65,8 @@ article p:has(>strong:only-child){font-family:"JetBrains Mono",ui-monospace,mono
   font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-soft);
   margin:2em 0 .2em}
 article p:has(>em:only-child){color:var(--text-muted);font-size:.92rem;margin:.2em 0 1em}
-article p:has(>img)+p:has(>em:only-child){text-align:left;border-left:3px solid var(--accent);
-  padding-left:14px;margin-bottom:1.8em}
+article p.note{color:var(--text-muted);font-size:.92rem;text-align:left;
+  border-left:3px solid var(--accent);padding-left:14px;margin:.6em 0 1.8em}
 code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.88em;
   background:var(--code-bg);padding:2px 6px;border-radius:6px}
 pre{background:var(--code-bg);border:1px solid var(--border);border-radius:12px;
