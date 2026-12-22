@@ -14,7 +14,7 @@ contributions:
   - role: Review
     name: Claude
   - role: Data analysis & restructure
-    name: Claude
+    name: Frank Cheng & Claude
   - role: Banner & publishing mechanics
     name: Muse
 ---
