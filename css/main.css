@@ -77,8 +77,14 @@ table{border-collapse:separate;border-spacing:0;width:100%;margin:.8em 0 1em;
   background:var(--surface);border:1px solid var(--border);border-radius:16px;
   overflow:hidden;font-size:.95rem;box-shadow:0 1px 3px rgba(0,51,102,.06)}
 thead th{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;
-  letter-spacing:.08em;text-transform:uppercase;color:var(--primary);
-  background:var(--muted);border-bottom:2px solid var(--primary);padding:12px 14px;text-align:left}
+  letter-spacing:.08em;text-transform:uppercase;color:var(--background);
+  background:linear-gradient(45deg,var(--primary),var(--secondary));
+  padding:13px 14px;text-align:left}
+tbody tr:has(>td:first-child>em:only-child) td{background:var(--muted);
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--primary);padding:9px 14px}
+tbody tr:has(>td:first-child>em:only-child) td em{font-style:normal}
+tbody tr:has(>td:first-child>em:only-child):hover td{background:var(--muted)}
 tbody td{padding:10px 14px;border-bottom:1px solid var(--border);text-align:left;
   font-variant-numeric:tabular-nums}
 tbody tr:last-child td{border-bottom:none}
