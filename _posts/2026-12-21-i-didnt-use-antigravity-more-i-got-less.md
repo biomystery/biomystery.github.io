@@ -112,6 +112,30 @@ Three things could weaken this conclusion:
 - **Two earlier Hydrogen weeks didn't lock me out,** at 37M and 41M tokens. Google [reportedly reset quotas](https://limitdex.com/antigravity-usage-limits) around December 1 and 5, which may be why.
 - **One lockout is one data point.** Others describe [the](https://discuss.ai.google.dev/t/hydrogen-is-draining-my-usage/209907) [same pattern](https://discuss.ai.google.dev/t/severe-quota-drain-in-antigravity-google-ai-pro-both-gemini-and-claude-5h-weekly-limits-exhausted-in-minutes/214682), but those are anecdotes, not measurements.
 
+## Another $20 plan went further
+
+Maybe every AI plan feels like this now. I had one direct comparison: in the same seven days, I was also using Claude Code on a personal Claude Pro plan. Both plans list at [about](https://limitdex.com/antigravity-usage-limits) [$20 a month](https://claude.com/pricing).
+
+**Table 3**
+
+*Two Plans at a Similar List Price Over the Same Seven Days*
+
+| Measure | Google AI Pro (`agy`) | Claude Pro (Claude Code) |
+| --- | ---: | ---: |
+| User prompts | 25 | 120 |
+| Model calls | 233 | 789 |
+| Prompt tokens | 39M | 98M |
+| Output tokens | 0.32M | 0.93M |
+| Longest lockout | 2.7 days | 2.1 hours |
+| Weekly limit reached | Yes | No |
+
+*Note.* Both columns cover December 14 to 21, 2026, starting Monday at 11:58 a.m. PT. `agy` ran Gemini 4 Hydrogen; Claude Code ran almost entirely on Opus 5.5. Prompt tokens include cached and uncached input. The two companies count tokens differently and the tasks differed, so small differences mean little. Prompt counts are approximate.
+{: .note}
+
+Claude Code did hit a limit that week, on Wednesday evening. But it was the five-hour kind, and I was working again about two hours later. By the end of the week it had handled 2.5 times the prompt tokens and nearly three times the output, without reaching its weekly limit, so its real ceiling is higher than this table shows.
+
+This is one person's week, not a ranking of the two products. I also use Grok through Cursor and have no limit on record there, but Cursor doesn't log tokens, so I can't compare it fairly. And a disclosure: Claude did the data analysis for this post, including this table.
+
 ## Flash was fast, cheap, and good enough
 
 The smaller allowance would matter less if I could still choose Flash. To see what I had used it for, I sorted every prompt I sent it by type of task.
