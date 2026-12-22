@@ -49,6 +49,7 @@ Switching to another model, Gemini Helium, gave the same error and the same rese
 If I had simply worked harder that week, the lockout would make sense. I hadn't.
 
 **Table 1**
+{: .kicker}
 
 *Usage in Seven-Day Windows Before and After the Model Change*
 
@@ -65,6 +66,7 @@ If I had simply worked harder that week, the lockout would make sense. I hadn't.
 By Friday I had sent half as many prompts as in a typical Flash week and used a quarter of the tokens of my busiest one. Figure 1 shows that this wasn't one odd comparison: I went past 39M tokens in 11 of the 13 Flash weeks without a recorded lockout.
 
 **Figure 1**
+{: .kicker}
 
 *Prompt Tokens per Seven-Day Window, August 24 to December 21, 2026*
 
@@ -78,6 +80,7 @@ By Friday I had sent half as many prompts as in a typical Flash week and used a 
 The next suspect was the new model. Maybe Hydrogen simply uses more tokens to do the same work. Per call, it does. Per prompt, it doesn't.
 
 **Table 2**
+{: .kicker}
 
 *Average Token Use and Speed by Model*
 
@@ -117,6 +120,7 @@ Three things could weaken this conclusion:
 Maybe every AI plan feels like this now. I had one direct comparison: in the same seven days, I was also using Claude Code on a personal Claude Pro plan. Both plans list at [about](https://limitdex.com/antigravity-usage-limits) [$20 a month](https://claude.com/pricing).
 
 **Table 3**
+{: .kicker}
 
 *Two Plans at a Similar List Price Over the Same Seven Days*
 
@@ -141,6 +145,7 @@ This is one person's week, not a ranking of the two products. I also use Grok th
 The smaller allowance would matter less if I could still choose Flash. To see what I had used it for, I sorted every prompt I sent it by type of task.
 
 **Figure 2**
+{: .kicker}
 
 *What I Asked Gemini 3.8 Flash to Do, by Type of Task*
 

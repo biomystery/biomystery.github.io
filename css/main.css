@@ -61,7 +61,7 @@ p{margin:0 0 1.1em}
 article img{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--border);
   background:var(--surface);box-shadow:0 1px 3px rgba(0,51,102,.06)}
 article p:has(>img){margin:1.6em 0 .6em;text-align:center}
-article p:has(>strong:only-child){font-family:"JetBrains Mono",ui-monospace,monospace;
+article p.kicker{font-family:"JetBrains Mono",ui-monospace,monospace;
   font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-soft);
   margin:2em 0 .2em}
 article p:has(>em:only-child){color:var(--text-muted);font-size:.92rem;margin:.2em 0 1em}
