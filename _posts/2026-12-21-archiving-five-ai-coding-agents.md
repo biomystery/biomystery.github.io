@@ -8,7 +8,7 @@ image: /assets/posts/2026-12-21-archiving-five-ai-coding-agents/banner.png
 tags: [agentic-ai, developer-tools, observability, data-engineering, privacy]
 contributions:
   - role: Idea & requirements
-    name: Frank Cheng
+    name: "Frank Cheng & [Muse](https://muse.ai/join) (invite code Q6074K; referral: we both get credits)"
   - role: Draft
     name: Grok
   - role: Review & revision
