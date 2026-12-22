@@ -46,6 +46,9 @@ document.documentElement.setAttribute("data-theme",t);
 document.documentElement.style.colorScheme=t;
 try{localStorage.setItem("theme",t)}catch(e){}
 label();});})();
+document.querySelectorAll("div.highlighter-rouge").forEach(function(d){
+var m=d.className.match(/language-([a-z0-9_+-]+)/);
+d.setAttribute("data-lang",m&&m[1]!=="plaintext"?m[1]:"code");});
 </script>
 <script data-goatcounter="https://biomystery.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

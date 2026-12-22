@@ -67,11 +67,32 @@ article p.kicker{font-family:"JetBrains Mono",ui-monospace,monospace;
 article p:has(>em:only-child){color:var(--text-muted);font-size:.92rem;margin:.2em 0 1em}
 article p.note{color:var(--text-muted);font-size:.92rem;text-align:left;
   border-left:3px solid var(--accent);padding-left:14px;margin:.6em 0 1.8em}
-code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.88em;
-  background:var(--code-bg);padding:2px 6px;border-radius:6px}
-pre{background:var(--code-bg);border:1px solid var(--border);border-radius:12px;
-  padding:18px;overflow-x:auto}
-pre code{background:none;padding:0}
+code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.86em;
+  color:var(--primary);background:color-mix(in srgb,var(--muted) 70%,var(--surface));
+  border:1px solid var(--border);padding:1px 6px;border-radius:6px;
+  overflow-wrap:anywhere}
+a code{color:inherit}
+td code,th code{font-size:.84em}
+div.highlighter-rouge{margin:1.2em 0 1.6em;border-radius:16px;overflow:hidden;
+  border:1px solid var(--border);background:var(--surface);
+  box-shadow:0 1px 3px rgba(0,51,102,.06)}
+div.highlighter-rouge::before{content:attr(data-lang);display:block;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.72rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--background);
+  background:linear-gradient(45deg,var(--primary),var(--secondary));
+  padding:8px 16px}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:16px;
+  padding:18px 20px;overflow-x:auto;line-height:1.55;font-size:.9rem;
+  margin:1.2em 0 1.6em;-webkit-overflow-scrolling:touch}
+div.highlighter-rouge pre{border:none;border-radius:0;margin:0}
+pre code{background:none;border:none;padding:0;color:var(--foreground);
+  font-size:.9rem;overflow-wrap:normal;white-space:pre}
+pre .c,pre .c1,pre .cm{color:var(--text-muted);font-style:italic}
+pre .s,pre .s1,pre .s2{color:#0a7a5c}
+pre .k,pre .kd,pre .nb{color:var(--primary-soft);font-weight:600}
+pre .nv,pre .vi{color:#b8860b}
+:root[data-theme="dark"] pre .s,:root[data-theme="dark"] pre .s1,
+:root[data-theme="dark"] pre .s2{color:#97ce08}
 blockquote{border-left:3px solid var(--primary);margin:1.4em 0;padding:.2em 0 .2em 18px;color:var(--text-muted)}
 table{border-collapse:separate;border-spacing:0;width:100%;margin:.8em 0 1em;
   background:var(--surface);border:1px solid var(--border);border-radius:16px;
