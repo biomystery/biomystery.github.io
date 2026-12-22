@@ -6,6 +6,15 @@ date: 2026-12-19
 permalink: /blog/who-gets-to-ask-the-model/
 image: /assets/posts/2026-12-19-who-gets-to-ask-the-model/banner.webp
 tags: [ai-governance, research, frontier-models]
+contributions:
+  - role: Idea & core
+    name: Frank Cheng
+  - role: Draft
+    name: Muse
+  - role: Review
+    name: Cursor
+  - role: Banner & publishing
+    name: "[Muse](https://muse.ai/join) (invite code Q6074K)"
 ---
 
 
