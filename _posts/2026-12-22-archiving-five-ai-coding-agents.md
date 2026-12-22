@@ -2,9 +2,9 @@
 layout: post
 reading: true
 title: "Your coding agents can delete your history. Keep your own copy."
-date: 2026-12-21
+date: 2026-12-22
 permalink: /blog/archiving-five-ai-coding-agents/
-image: /assets/posts/2026-12-21-archiving-five-ai-coding-agents/banner.png
+image: /assets/posts/2026-12-22-archiving-five-ai-coding-agents/banner.png
 tags: [agentic-ai, developer-tools, observability, data-engineering, privacy]
 contributions:
   - role: Idea & requirements
@@ -103,7 +103,7 @@ Know this before the first run:
 
 Install the skill on each computer and give it the same archive folder. Each computer writes to its own subfolder, so they never overwrite each other, and one search covers them all (Figure 1). Adding another computer later takes the same few steps.
 
-![Figure 1. A laptop, a desktop, a Mac mini and a computer added later each send their sessions to their own folder in one archive, which one search covers.](/assets/posts/2026-12-21-archiving-five-ai-coding-agents/figure-1-many-computers.png)
+![Figure 1. A laptop, a desktop, a Mac mini and a computer added later each send their sessions to their own folder in one archive, which one search covers.](/assets/posts/2026-12-22-archiving-five-ai-coding-agents/figure-1-many-computers.png)
 
 Figure 1. Many computers, one history. The computers are examples; the dashed one is a computer you add later.
 {:.note}
@@ -119,7 +119,7 @@ You can stop here and use it. This part is for readers who want to know what the
 
 Behind the skill is a small Python command-line tool (standard library only, no dependencies) that the agent runs for you. It reads eight sources, and I have run all of them across my two Macs: Claude Code, Codex, Antigravity (`agy`), Cursor CLI, Cursor IDE, GitHub Copilot in VS Code, Claude Desktop's local agent sessions, and the prompt history Claude Code keeps after a transcript is gone. It is read-only toward each tool's data; the one exception is setup, when the agent may offer to raise `cleanupPeriodDays` in Claude's settings. It keeps your copy in three tiers, each with a different job (Figure 2).
 
-![Figure 2. Eight kinds of agent files feed an optional raw backup and a normalized, redacted tier. The normalized tier feeds a search index, which your agent uses to search and study past sessions, and a Markdown copy, which must pass an audit gate before it is pushed to a private GitHub repo.](/assets/posts/2026-12-21-archiving-five-ai-coding-agents/figure-2-architecture.png)
+![Figure 2. Eight kinds of agent files feed an optional raw backup and a normalized, redacted tier. The normalized tier feeds a search index, which your agent uses to search and study past sessions, and a Markdown copy, which must pass an audit gate before it is pushed to a private GitHub repo.](/assets/posts/2026-12-22-archiving-five-ai-coding-agents/figure-2-architecture.png)
 
 Figure 2. From your agents' own files to an archive you can search, study and back up privately. "Claude prompts" is the prompt history left after a transcript is deleted.
 {:.note}
