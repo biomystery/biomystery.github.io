@@ -10,7 +10,7 @@ layout: default
 <section class="contributions">
 <h2>Contributions</h2>
 <ul>
-{% for c in page.contributions %}<li><strong>{{ c.role }}:</strong> {{ c.name }}</li>
+{% for c in page.contributions %}<li><strong>{{ c.role }}:</strong> {{ c.name | markdownify | remove: "<p>" | remove: "</p>" }}</li>
 {% endfor %}</ul>
 </section>
 {% endif %}

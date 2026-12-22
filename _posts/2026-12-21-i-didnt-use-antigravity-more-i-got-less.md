@@ -16,7 +16,7 @@ contributions:
   - role: Data analysis & restructure
     name: Frank Cheng & Claude
   - role: Banner & publishing mechanics
-    name: Muse
+    name: "[Muse](https://muse.ai/join) (invite code Q6074K)"
 ---
 
 For months, [Google Antigravity](https://antigravity.google/) (`agy`) on Gemini 3.8 Flash felt bottomless, and I stopped thinking about quota. Then Google removed Flash from personal plans on November 30, my CLI moved to Gemini 4 Hydrogen, and the difference was obvious: a few prompts, then an error and a lockout lasting days.
