@@ -14,7 +14,7 @@ if(t!=="dark"&&t!=="light"){var hr=new Date().getHours();t=(hr>=19||hr<7)?"dark"
 document.documentElement.setAttribute("data-theme",t);
 document.documentElement.style.colorScheme=t;})();
 </script>
-<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/main.css?v={{ site.time | date: '%s' }}">
 <link rel="alternate" type="application/rss+xml" title="Frank Cheng" href="/feed.xml">
 </head>
 <body>
