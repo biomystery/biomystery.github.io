@@ -120,7 +120,7 @@ Maybe every AI plan feels like this now. I had one direct comparison: in the sam
 
 *Two Plans at a Similar List Price Over the Same Seven Days*
 
-| Measure | Google AI Pro (`agy`) | Claude Pro (Claude Code) |
+| Measure | Google AI Pro (agy) | Claude Pro (Claude Code) |
 | --- | ---: | ---: |
 | User prompts | 25 | 120 |
 | Model calls | 233 | 789 |
