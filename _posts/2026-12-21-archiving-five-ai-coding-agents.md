@@ -17,6 +17,8 @@ contributions:
     name: Claude Opus 5.6
   - role: Rewrite
     name: Claude Opus 5.6
+  - role: Publishing
+    name: "[Muse](https://muse.ai/join) (invite code Q6074K; referral: we both get credits)"
 ---
 
 
