@@ -130,9 +130,13 @@ The board appears in your sidebar and Library, pre-filled from what the agent al
 **Figure 4.** Schematic, not a screenshot: the board in the [Muse](https://muse.ai/join) sidebar, opening into the live Space.
 {:.note}
 
-There is a [live demo](https://lolipopai.github.io/yet-another-gtd-in-muse/) with generic data: the board UI only, no agent loop and no per-item Ask Muse button. [METHOD.md](https://github.com/lolipopai/yet-another-gtd-in-muse/blob/main/METHOD.md) has the full method. The repo is MIT-licensed.
+It is not tied to [Muse](https://muse.ai/join) — the same setup works in other personal agents too, such as Grok Bot. Paste the prompt below into Grok Bot (or adapt it for another personal agent with access to your mail and calendar):
 
-I also gave the repo to Grok Bot, with `BUILD.md` plus its `BUILD-GROK.md` companion spec: it built the dashboard, and the board connected. That is one data point; the board I live in is the one in [Muse](https://muse.ai/join).
+```text
+Build me a GTD board from https://github.com/lolipopai/yet-another-gtd-in-muse — follow the repo's BUILD.md and BUILD-GROK.md.
+```
+
+When I tried it in Grok Bot, it built the dashboard and connected the board. That is one data point; the board I live in day to day is still the one in [Muse](https://muse.ai/join).
 
 ## Whose book is it?
 
