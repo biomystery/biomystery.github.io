@@ -15,8 +15,18 @@ contributions:
     name: Claude
   - role: Data analysis & restructure
     name: Frank Cheng & Claude
+  - role: Figures (v1.1 vector diagram)
+    name: Grok Bot (Blog Editorial Team)
   - role: Banner & publishing mechanics
     name: "[Muse](https://muse.ai/join) (invite code Q6074K)"
+revisions:
+  - version: "v1.1"
+    date: "2026-12-24"
+    note: "Added a blog-themed vector timeline and causal-elimination diagram summarizing how local logs rule out heavier usage."
+  - version: "v1.0"
+    date: "2026-12-21"
+    note: "Initial publication."
+    commit: "19dae6e"
 ---
 
 For months, [Google Antigravity](https://antigravity.google/) (`agy`) on Gemini 3.8 Flash felt bottomless, and I stopped thinking about quota. Then Google removed Flash from personal plans on November 30, my CLI moved to Gemini 4 Hydrogen, and the difference was obvious: a few prompts, then an error and a lockout lasting days.
@@ -111,6 +121,11 @@ More work is ruled out, and so are heavier prompts. In the logs I have, that lea
 2. **The weekly limit got smaller.** [Forum users suspect this](https://discuss.ai.google.dev/t/sudden-3x-4x-faster-weekly-quota-consumption-on-google-ai-pro-in-antigravity/210779), and one thread reports quota draining three to four times faster in December.
 
 I can't tell which, and it may be both. For me as a user the result is the same: the plan's name and price stayed put while the work it covers shrank.
+
+![Timeline from Flash to Hydrogen and the same 2.7-day lockout, with a causal-elimination diagram: lighter usage and heavier prompts are ruled out by the logs, leaving two explanations the logs cannot separate](/assets/posts/2026-12-21-i-didnt-use-antigravity-more-i-got-less/i-didnt-use-antigravity-more-i-got-less-diagram.png)
+
+*How I got from the question to the answer. In my own agy logs, the lockout week was lighter than a typical Flash week, and Hydrogen prompts were not heavier. That leaves two explanations the logs cannot separate; either way, the same plan now covers less work.*
+{: .note}
 
 Three things could weaken this conclusion:
 

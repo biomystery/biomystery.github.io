@@ -13,8 +13,18 @@ contributions:
     name: Muse
   - role: Review
     name: Cursor
+  - role: Summary diagram (v1.1)
+    name: Grok Bot (Blog Editorial Team)
   - role: Banner & publishing
     name: "[Muse](https://muse.ai/join) (invite code Q6074K)"
+revisions:
+  - version: "v1.1"
+    date: "2026-12-24"
+    note: "Added a blog-themed vector summary diagram at the end of the post covering the three access gates, opacity harm, and governance asks."
+  - version: "v1.0"
+    date: "2026-12-19"
+    note: "Initial publication."
+    commit: "b9d63e7"
 ---
 
 
@@ -72,3 +82,8 @@ Models have crossed the threshold where they decide research pace. The next ques
 
 
 Who controls the model decides whose future gets built. The least we can ask is that the decision be visible, stated, and appealable.
+
+![Summary diagram: three provider-controlled gates on model access — a written policy ban, a classifier fallback to a weaker model, and training-time capability limits — followed by why opacity compounds the harm and four governance asks](/assets/posts/2026-12-19-who-gets-to-ask-the-model/who-gets-to-ask-the-model-diagram.png)
+
+*Summary diagram: three provider-controlled gates on model access — a written policy ban, a classifier fallback to a weaker model, and training-time capability limits — why opacity compounds the harm, and four governance asks that would make access decisions visible and appealable.*
+{: .note}
