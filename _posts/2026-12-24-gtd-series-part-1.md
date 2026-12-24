@@ -13,8 +13,10 @@ contributions:
     name: Frank Cheng
   - role: Draft
     name: "[Muse](https://muse.ai/join) (Muse Spark 1.3)"
-  - role: Figures & banner
+  - role: Figures
     name: "[Muse](https://muse.ai/join) (Muse Spark 1.3)"
+  - role: Banner
+    name: Codex CLI 0.179.0 (gpt-6.3-astra, image_gen)
   - role: Review & Editing
     name: Claude Opus 5.6 (Claude Code 2.1.358)
   - role: Independent Review
