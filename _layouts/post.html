@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<p class="post-meta">{{ page.date | date: '%Y-%m-%d' }}</p>
+<p class="post-meta">{{ page.date | date: '%Y-%m-%d' }}{% if page.revisions and page.revisions.size > 0 %} · Updated {{ page.revisions.first.date }}{% endif %}</p>
 <h1 class="page-title">{{ page.title }}</h1>
 {% if page.tags %}<p class="tag-row">{% for tag in page.tags %}<a class="tag-chip" href="/blog/tags/#{{ tag }}">{{ tag }}</a>{% endfor %}</p>{% endif %}
 {% if page.image %}<img class="post-banner" src="{{ page.image }}" alt="">{% endif %}
@@ -13,6 +13,16 @@ layout: default
 {% for c in page.contributions %}<li><strong>{{ c.role }}:</strong> {{ c.name | markdownify | remove: "<p>" | remove: "</p>" }}</li>
 {% endfor %}</ul>
 </section>
+{% endif %}
+{% if page.revisions %}
+{% assign latest_rev = page.revisions.first %}
+<details class="revisions">
+<summary>Revision history · {{ latest_rev.version }} (updated {{ latest_rev.date }})</summary>
+<ul>
+{% for r in page.revisions %}<li><strong>{{ r.version }}</strong> <span class="rev-date">({{ r.date }})</span> — {{ r.note }}{% if r.commit %} <a class="rev-commit" href="https://github.com/biomystery/biomystery.github.io/commit/{{ r.commit }}" target="_blank" rel="noopener"><code>{{ r.commit }}</code></a>{% endif %}</li>
+{% endfor %}</ul>
+<p class="rev-history-link"><a href="https://github.com/biomystery/biomystery.github.io/commits/master/{{ page.path }}" target="_blank" rel="noopener">View full commit history on GitHub →</a></p>
+</details>
 {% endif %}
 {% if site.giscus.repo_id and site.giscus.repo_id != "" %}
 <section class="comments">

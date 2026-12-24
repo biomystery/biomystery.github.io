@@ -14,7 +14,7 @@ contributions:
   - role: Draft
     name: "[Muse](https://muse.ai/join) (Muse Spark 1.3)"
   - role: Figures
-    name: "[Muse](https://muse.ai/join) (Muse Spark 1.3)"
+    name: "[Muse](https://muse.ai/join) (Muse Spark 1.3); Figures 1 and 3 (v1.2 vector diagrams): Grok Bot (Blog Editorial Team)"
   - role: Banner
     name: Codex CLI 0.179.0 (gpt-6.3-astra, image_gen)
   - role: Review & Editing
@@ -23,6 +23,18 @@ contributions:
     name: Codex CLI 0.179.0 (gpt-6.3-astra)
   - role: "Editorial Team (Orchestration, Fact-Check & Publish Prep)"
     name: Grok Bot (Blog Editorial Team)
+revisions:
+  - version: "v1.2"
+    date: "2026-12-24"
+    note: "Replaced README overview and refresh diagrams with custom blog-themed vector architecture and sequence diagrams."
+  - version: "v1.1"
+    date: "2026-12-24"
+    note: "Tightened prose by 33%, clarified two phrasing edge cases, and added a copyable setup prompt for Grok Bot and other personal agents."
+    commit: "c71b53d"
+  - version: "v1.0"
+    date: "2026-12-24"
+    note: "Initial publication."
+    commit: "624a6e4"
 ---
 
 GTD dies of upkeep, and personal agents keep your commitments in books you cannot read. I built one answer to both: a GTD board my agent maintains and I can open, read, and edit.
@@ -57,9 +69,9 @@ The obvious alternative: point agents at [Todoist](https://todoist.com/), [Notio
 
 So I built [yet-another-gtd-in-muse](https://github.com/lolipopai/yet-another-gtd-in-muse), in daily use since early December 2026.
 
-![Diagram of who does what: you talk and decide, the agent files and refreshes, and the board holds six lists you can also read and edit directly](/assets/posts/2026-12-24-gtd-series-part-1/readme-overview.png)
+![System architecture and trust-boundary diagram: calendar, email threads, and tracked goals pass an evidence boundary, where outside text is treated as evidence and never as commands, into the personal agent's daily refresh and on-demand Q&A, which write to a user-owned six-list GTD board with an append-only audit timeline; you can read, drag, and edit the board directly or steer it by chat](/assets/posts/2026-12-24-gtd-series-part-1/gtd-architecture.png)
 
-**Figure 1.** Who does what. You talk and decide; the agent files, refreshes, and surfaces; the board shows six lists you can read and edit, on the board or through chat.
+**Figure 1.** System architecture and trust boundary. Calendar, email, and tracked goals are read as evidence, never as commands. The agent runs the daily refresh and answers on demand, follows three rules (nothing deleted, closed items stay closed, your placements win), and writes to a board you own and can read, drag, and edit yourself. Every change is logged on the append-only timeline.
 {:.note}
 
 The six lists are deliberately ordinary:
@@ -94,9 +106,9 @@ Five design principles:
 4. **Nothing is lost, everything is auditable.** Every change lands on the item's append-only timeline. Two rules are in the code: nothing can be deleted, and a refresh cannot reopen what is closed. The rest, including "your placements win," are instructions the agent follows. They require a reason for each change it makes; a refresh entry that arrives without one is marked "No reason supplied". On your own edits, a note is optional.
 5. **Explicit, and yours.** The rules are public and the lists are yours to read and edit.
 
-![Flow diagram of the daily refresh: sources, agent re-reads, reconcile, board](/assets/posts/2026-12-24-gtd-series-part-1/readme-refresh.png)
+![Sequence diagram with four lifelines, sources, personal agent, GTD board and timeline, and you, across three phases: the daily background refresh reads sources and reconciles the board, you drag an item yourself, and the next refresh sees your placement and does not move it](/assets/posts/2026-12-24-gtd-series-part-1/gtd-sequence.png)
 
-**Figure 3.** The daily refresh. Sources are re-read, the board is reconciled, and only real decisions should wait for you. Nothing deleted, nothing resurrected. The reason in the last line is the agent's to supply (principle 4).
+**Figure 3.** Human, agent, and board over three phases. The daily refresh reads the sources and reconciles the board; you move an item yourself; the next refresh sees your placement and leaves it where you put it, only surfacing due items or appending new evidence. The numbered steps show order only; no timestamps are implied.
 {:.note}
 
 The refresh is quiet: it writes a timeline entry only when something actually changed.
