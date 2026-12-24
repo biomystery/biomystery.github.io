@@ -26,6 +26,7 @@ contributions:
 GTD dies of upkeep, and personal agents keep your commitments in books you cannot read. I built one answer to both: a GTD board my agent maintains, that I can open, read, and edit.
 
 *Disclosure: I use [Muse](https://muse.ai/join) every day and it drafted this post. The Muse links go with my invite code, **Q6074K**: redeem it in Settings within 48 hours of joining and we each get 1 billion Muse tokens.*
+{:.note}
 
 ## GTD in one paragraph
 
