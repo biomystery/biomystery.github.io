@@ -1,6 +1,6 @@
 # Frank Cheng — biomystery.github.io
 
-Personal site and blog of **Frank Cheng**, Director of Data Science — writing on data platforms, agentic AI in biotech, and personal AI systems.
+Personal site and blog of **Frank Cheng**, Director of Data Science — writing on agent + data systems, governance, observability, and personal AI systems.
 
 **Live site: [biomystery.github.io](https://biomystery.github.io/)** · [Blog](https://biomystery.github.io/blog/) · [About](https://biomystery.github.io/about/) · [Publications](https://biomystery.github.io/publication/)
 

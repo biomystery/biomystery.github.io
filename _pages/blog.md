@@ -17,5 +17,5 @@ permalink: /blog/
 {% endfor %}
 </ul>
 {% else %}
-<div class="empty">Notes on data platforms, agentic AI in biotech, and personal AI systems — first post coming soon.</div>
+<div class="empty">Notes on agent + data systems, governance, observability, and personal AI systems — first post coming soon.</div>
 {% endif %}

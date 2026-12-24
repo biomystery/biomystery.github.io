@@ -9,4 +9,4 @@ I'm Frank Cheng, Director of Data Science at Sonoma Biotherapeutics, based in Sa
 
 Over 15+ years I've worked across multi-omics analysis, drug discovery, and translational research — previously at Illumina and UC San Diego's Center for Epigenetics — with 25+ peer-reviewed publications in journals including Cell, Nature Genetics, and Nature Communications.
 
-This site is where I write about what I'm learning: data platforms, agentic AI in biotech, and personal AI systems — the personal operating system I build to organize my work and life, written in public.
+This site is where I write about what I'm building: agent + data systems — governance, observability, and personal AI systems people can actually inspect and own, written in public.

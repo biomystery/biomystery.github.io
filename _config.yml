@@ -1,7 +1,7 @@
 title: 'Frank Cheng'
-description: 'Frank Cheng — data platforms, agentic AI in biotech, and personal AI systems'
+description: 'Frank Cheng — agent + data systems, governance, observability, and personal AI systems'
 url: 'https://biomystery.github.io'
-footer_text: 'Data platforms, agentic AI in biotech, and personal AI systems — written in public.'
+footer_text: 'Agent + data systems — governance, observability, and personal AI systems, written in public.'
 include: ['_pages']
 markdown: kramdown
 permalink: /:title.html
