@@ -3,11 +3,10 @@ layout: post
 reading: true
 title: "Fusing GTD with a personal agent: my Muse board"
 date: 2026-12-24
-permalink: /blog/gtd-series-part-1/
+permalink: /blog/fusing-gtd-with-a-personal-agent-my-muse-board/
 description: "GTD dies of upkeep, and personal agents keep your commitments in books you cannot read. One answer to both: a GTD board my agent maintains and I can open, read, and edit."
 image: /assets/posts/2026-12-24-gtd-series-part-1/gtd-part1-banner.png
-categories: [productivity]
-tags: [gtd, personal-agents, muse, ai-agents]
+tags: [agentic-ai, productivity, personal-agents, gtd, muse]
 series: GTD for personal agents
 contributions:
   - role: Idea & requirements
@@ -66,6 +65,7 @@ So I built [yet-another-gtd-in-muse](https://github.com/lolipopai/yet-another-gt
 ![Diagram of who does what: you talk and decide, the agent files and refreshes, and the board holds six lists you can also read and edit directly](/assets/posts/2026-12-24-gtd-series-part-1/readme-overview.png)
 
 **Figure 1.** Who does what. You talk and decide; the agent files, refreshes, and surfaces; the board shows six lists you can read and edit — on the board itself, or by telling the agent in chat.
+{:.note}
 
 The board is deliberately ordinary — areas, projects, tags — organized into six lists:
 
@@ -78,6 +78,7 @@ The board is deliberately ordinary — areas, projects, tags — organized into 
 ![Screenshot of the GTD board with demo data: Inbox, Doing, Sent, and Delayed columns, with the detail and timeline drawer open for one item](/assets/posts/2026-12-24-gtd-series-part-1/board-screenshot.png)
 
 **Figure 2.** The board itself (demo data), with one item's timeline open on the right. The open drawer leaves the first four lists in view — Inbox, Doing, Sent, Delayed; the top bar carries the Done and Archived counts.
+{:.note}
 
 Day to day, the board is a working surface, not a report. One search box matches headline, detail, tags, Area, and Project, with one-click tag filtering. A collapsible + Add panel captures an item directly on the board; drafts survive folding and duplicates are blocked. GTD lists, Areas, and Projects fold down, with done projects folded away, and the same items regroup by life area or by project, ongoing split from done. Items carry dates and can be reordered, moved between lists or areas, marked done, archived, or reopened on the board — each change logged on the item timeline. Even the six list names are renameable: Sent is my word for Waiting For; yours can be different.
 
@@ -96,17 +97,19 @@ Five design principles:
 ![Flow diagram of the daily refresh: sources, agent re-reads, reconcile, board](/assets/posts/2026-12-24-gtd-series-part-1/readme-refresh.png)
 
 **Figure 3.** The daily refresh. Sources are re-read, the board is reconciled, and only real decisions should wait for you. Lossless by design: nothing deleted, nothing resurrected. The reason in the figure's last line is the agent's to supply (principle 4).
+{:.note}
 
 Underneath, two choices do the work. **One timeline per item**: entries are append-only, and a reason, when given, sits on the change it explains instead of in a separate note. **A quiet refresh**: it writes a timeline entry only when something actually changed.
 
 ## Honest limits
 
-**Table 1. The two questions, answered for today.**
-
 | Question | Today |
 |---|---|
 | Visible? | Yes. Six lists you can read and edit. |
 | Persistent? | Partly. Explicit records, but inside one Muse account. |
+
+**Table 1. The two questions, answered for today.**
+{:.note}
 
 The refresh is only as good as the sources it reconciles against — a commitment that lives nowhere the agent can see will not be invented.
 
@@ -118,13 +121,16 @@ And a refresh that reads email and can close items has a real risk surface: a mi
 
 If you use [Muse](https://muse.ai/join), the simplest usage is one pasted prompt. Before you paste it, read the repo's `BUILD.md` yourself: you are giving instructions to an agent that can see your mail and calendar, and you should know what it will build — a Space reproducing the schema, actions, and UI, plus the daily refresh. All you paste is:
 
-> Build me a Muse-Boosted GTD Space from https://github.com/lolipopai/yet-another-gtd-in-muse — follow the repo's BUILD.md.
+```text
+Build me a Muse-Boosted GTD Space from https://github.com/lolipopai/yet-another-gtd-in-muse — follow the repo's BUILD.md.
+```
 
 There is no separate install. When Muse finishes building, the board appears in your sidebar (and in your Library), and it comes pre-filled: your existing commitments from the calendar, email threads waiting on a reply, and tracked goals Muse already has access to, triaged into the six lists.
 
 ![Schematic of the GTD board listed in the Muse sidebar and opening into a live Space with six lists](/assets/posts/2026-12-24-gtd-series-part-1/readme-space.png)
 
 **Figure 4.** Schematic, not a screenshot: the board in Muse's sidebar, opening into the live Space.
+{:.note}
 
 There is a [live demo](https://lolipopai.github.io/yet-another-gtd-in-muse/) with generic data if you want to click around first — the board UI only, no agent loop and no per-item Ask Muse button. [METHOD.md](https://github.com/lolipopai/yet-another-gtd-in-muse/blob/main/METHOD.md) has the full method behind the figures above. The repo is MIT-licensed.
 
