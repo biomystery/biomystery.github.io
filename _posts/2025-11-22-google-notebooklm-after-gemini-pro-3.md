@@ -26,3 +26,4 @@ If you haven't revisited [NotebookLM](https://notebooklm.google.com/) in a while
 I'm curious how others are using it now. Have you tried the infographic or slide deck generation yet?
 
 *Originally published on [LinkedIn](https://www.linkedin.com/pulse/google-notebooklm-after-gemini-pro-3-surprised-me-slide-cheng-nmrtc/) on November 22, 2025.*
+{: .note}

@@ -52,6 +52,7 @@ If I had simply worked harder that week, the lockout would make sense. I hadn't.
 {: .kicker}
 
 *Usage in Seven-Day Windows Before and After the Model Change*
+{: .note}
 
 | Measure | Typical Flash week | Busiest Flash week | Lockout week (Hydrogen) |
 | --- | ---: | ---: | ---: |
@@ -69,6 +70,7 @@ By Friday I had sent half as many prompts as in a typical Flash week and used a 
 {: .kicker}
 
 *Prompt Tokens per Seven-Day Window, August 24 to December 21, 2026*
+{: .note}
 
 ![Bar chart of prompt tokens per seven-day window. Flash weeks range from 25 to 161 million tokens. The three Hydrogen weeks are 37, 41, and 39 million, and the last one ends in a lockout.](/assets/posts/2026-12-21-i-didnt-use-antigravity-more-i-got-less/02-session-timeline-and-lockout.png)
 
@@ -83,6 +85,7 @@ The next suspect was the new model. Maybe Hydrogen simply uses more tokens to do
 {: .kicker}
 
 *Average Token Use and Speed by Model*
+{: .note}
 
 | Measure | Gemini 3.8 Flash | Gemini 4 Hydrogen | Ratio |
 | --- | ---: | ---: | ---: |
@@ -123,6 +126,7 @@ Maybe every AI plan feels like this now. I had one direct comparison: in the sam
 {: .kicker}
 
 *Two Plans at a Similar List Price Over the Same Seven Days*
+{: .note}
 
 | Measure | Google AI Pro (agy) | Claude Pro (Claude Code) |
 | --- | ---: | ---: |
@@ -148,6 +152,7 @@ The smaller allowance would matter less if I could still choose Flash. To see wh
 {: .kicker}
 
 *What I Asked Gemini 3.8 Flash to Do, by Type of Task*
+{: .note}
 
 ![Horizontal bar chart of 560 prompts by task: notes and records 238, questions and advice 108, drafting and editing 90, reviewing and checking 49, tools and device setup 43, calendar, email, and files 32.](/assets/posts/2026-12-21-i-didnt-use-antigravity-more-i-got-less/04-flash-use-by-task.png)
 
