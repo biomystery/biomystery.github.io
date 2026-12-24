@@ -122,9 +122,15 @@ More work is ruled out, and so are heavier prompts. In the logs I have, that lea
 
 I can't tell which, and it may be both. For me as a user the result is the same: the plan's name and price stayed put while the work it covers shrank.
 
+**Figure 2**
+{: .kicker}
+
+*Timeline and Causal Elimination From Local Antigravity Logs*
+{: .note}
+
 ![Timeline from Flash to Hydrogen and the same 2.7-day lockout, with a causal-elimination diagram: lighter usage and heavier prompts are ruled out by the logs, leaving two explanations the logs cannot separate](/assets/posts/2026-12-21-i-didnt-use-antigravity-more-i-got-less/i-didnt-use-antigravity-more-i-got-less-diagram.png)
 
-*How I got from the question to the answer. In my own agy logs, the lockout week was lighter than a typical Flash week, and Hydrogen prompts were not heavier. That leaves two explanations the logs cannot separate; either way, the same plan now covers less work.*
+*Note.* How I got from the question to the answer. In my own agy logs, the lockout week was lighter than a typical Flash week, and Hydrogen prompts were not heavier. That leaves two explanations the logs cannot separate; either way, the same plan now covers less work.
 {: .note}
 
 Three things could weaken this conclusion:
@@ -163,7 +169,7 @@ This is one person's week, not a ranking of the two products. I also use Grok th
 
 The smaller allowance would matter less if I could still choose Flash. To see what I had used it for, I sorted every prompt I sent it by type of task.
 
-**Figure 2**
+**Figure 3**
 {: .kicker}
 
 *What I Asked Gemini 3.8 Flash to Do, by Type of Task*
