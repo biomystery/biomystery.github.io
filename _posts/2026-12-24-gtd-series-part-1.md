@@ -6,7 +6,7 @@ date: 2026-12-24
 permalink: /blog/fusing-gtd-with-a-personal-agent-my-muse-board/
 description: "GTD dies of upkeep, and personal agents keep your commitments in books you cannot read. One answer to both: a GTD board my agent maintains and I can open, read, and edit."
 image: /assets/posts/2026-12-24-gtd-series-part-1/gtd-part1-banner.png
-tags: [agentic-ai, productivity, personal-agents, gtd, muse]
+tags: [agentic-ai, ai-tools, productivity, personal-agents, gtd, muse]
 series: GTD for personal agents
 contributions:
   - role: Idea & requirements

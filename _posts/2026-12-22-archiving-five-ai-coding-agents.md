@@ -5,7 +5,7 @@ title: "Your coding agents can delete your history. Keep your own copy."
 date: 2026-12-22
 permalink: /blog/archiving-five-ai-coding-agents/
 image: /assets/posts/2026-12-22-archiving-five-ai-coding-agents/banner.png
-tags: [agentic-ai, developer-tools, observability, data-engineering, privacy]
+tags: [agentic-ai, ai-tools, developer-tools, observability, data-engineering, privacy]
 contributions:
   - role: Idea & requirements
     name: "Frank Cheng & [Muse](https://muse.ai/join) (invite code Q6074K; referral: we both get credits)"
