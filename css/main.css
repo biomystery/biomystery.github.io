@@ -228,3 +228,5 @@ footer.site nav{align-items:center}
 .btn-icon{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}
 .btn-icon svg{width:16px;height:16px;fill:currentColor;flex:none}
 @media (max-width:640px){.social-icons{order:3}.icon-link{width:32px;height:32px}}
+.footer-rss{font-size:1.02rem;font-weight:650;color:var(--primary)}
+.footer-rss svg{width:20px;height:20px}
