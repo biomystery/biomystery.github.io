@@ -216,3 +216,15 @@ body.lightbox-open{overflow:hidden}
   background:#1e1e96;border-color:#6a6ae0;color:#f2f2ff}
 :root[data-theme="dark"] .tag-chip:hover{
   background:var(--primary);border-color:var(--primary);color:#ffffff}
+
+/* Social icons (header / footer / About) */
+.social-icons{display:flex;gap:8px;align-items:center;margin-left:auto}
+.icon-link{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-muted)}
+.icon-link svg{width:18px;height:18px;fill:currentColor}
+.icon-link:hover{color:var(--primary);border-color:var(--primary);text-decoration:none;box-shadow:0 0 0 3px var(--glow)}
+footer.site nav{align-items:center}
+.footer-social{display:inline-flex;align-items:center;gap:6px}
+.footer-social svg{width:16px;height:16px;fill:currentColor}
+.btn-icon{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}
+.btn-icon svg{width:16px;height:16px;fill:currentColor;flex:none}
+@media (max-width:640px){.social-icons{order:3}.icon-link{width:32px;height:32px}}
