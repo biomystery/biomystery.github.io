@@ -135,9 +135,9 @@ footer.site a:hover{color:var(--primary)}
 /* Tag chips */
 .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin:.4em 0 .8em}
 .tag-chip{display:inline-block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;
-  color:#005CAB;background:var(--muted);border:1px solid var(--border);border-radius:999px;
+  color:var(--primary-soft);background:var(--muted);border:1px solid var(--border);border-radius:999px;
   padding:3px 11px;line-height:1.4}
-.tag-chip:hover{background:#003366;color:#ffffff;text-decoration:none}
+.tag-chip:hover{background:var(--primary);color:var(--background);text-decoration:none}
 .comments{margin:40px 0 24px}
 
 /* Contributions */
@@ -209,3 +209,10 @@ body.lightbox-open{overflow:hidden}
 .pub-venue em{color:var(--primary-soft)}
 .pub-badge{display:inline-block;vertical-align:2px;margin-left:8px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.68rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:999px;padding:2px 8px;white-space:nowrap}
 @media (max-width:640px){.pub-year{grid-template-columns:1fr;gap:10px;padding-top:20px}.pub-year h2{position:static}.pub-item{padding-left:36px}}
+
+/* Dark theme: chips/tags need visible fill, border, and text */
+:root[data-theme="dark"] .chips li,
+:root[data-theme="dark"] .tag-chip{
+  background:#1e1e96;border-color:#6a6ae0;color:#f2f2ff}
+:root[data-theme="dark"] .tag-chip:hover{
+  background:var(--primary);border-color:var(--primary);color:#ffffff}
