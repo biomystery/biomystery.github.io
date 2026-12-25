@@ -39,7 +39,7 @@ I also lost the model that suited most of my work. Flash was fast, cheap on quot
 
 ## How I checked
 
-`agy` saves every conversation in a local database that records the model, tokens, and timing of each model call. I analyzed all my saved conversations from August 26 to December 21, 2026: about 10,500 model calls. I compared the numbers with [Google's plan docs](https://antigravity.google/docs/plans/). To see what I had used Flash for, I also had an agent sort my prompts by type of task.
+`agy` saves every conversation in a local database that records the model, tokens, and timing of each model call. I analyzed all my saved conversations from August 26 to December 21, 2026: about 10,500 model calls. Those conversations survive because I archive my coding-agent sessions myself — [session-archiver](https://biomystery.github.io/blog/archiving-five-ai-coding-agents/), the tool I built for exactly this, collected the data behind this post. I compared the numbers with [Google's plan docs](https://antigravity.google/docs/plans/). To see what I had used Flash for, I also had an agent sort my prompts by type of task.
 
 ## The lockout was a weekly limit, not one bad prompt
 
