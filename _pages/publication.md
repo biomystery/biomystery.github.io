@@ -131,7 +131,7 @@ reading: true
 </li>
 <li class="pub-item" data-n="9.">
 <p class="pub-title"><a href="https://doi.org/10.1016/j.cell.2018.10.006">N6-methyladenine DNA modification in glioblastoma</a></p>
-<p class="pub-authors">Q. Xie, T. P. Wu, R. C. Gimple, Z. Li, B. C. Prager, Q. Wu, Y. Yu, P. Wang, Y. Wang, D. U. Gorkin, C. Zhang, A. V. Dowiak, K. Lin, C. Zeng, Y. Sui, L. J. Kim, T. E. Miller, L. Jiang, C. Lee-Poturalski, Z. Huang, X. Fang, K. Zhai, S. C. Mack, M. Sander, S. Bao, A. E. Kerstetter-Fogle, A. E. Sloan, A. Z. Xiao, J. N. Rich</p>
+<p class="pub-authors">Q. Xie, T. P. Wu, R. C. Gimple, Z. Li, B. C. Prager, Q. Wu, Y. Yu, P. Wang, Y. Wang, D. U. Gorkin, <strong>Z. Cheng</strong> (published as Cheng Zhang), A. V. Dowiak, K. Lin, C. Zeng, Y. Sui, L. J. Kim, T. E. Miller, L. Jiang, C. Lee-Poturalski, Z. Huang, X. Fang, K. Zhai, S. C. Mack, M. Sander, S. Bao, A. E. Kerstetter-Fogle, A. E. Sloan, A. Z. Xiao, J. N. Rich</p>
 <p class="pub-venue"><em>Cell</em> · 2018, 175: 1228–1243</p>
 </li>
 </ol>
