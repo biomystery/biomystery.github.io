@@ -66,6 +66,77 @@ document.body.removeChild(ta)}
 });
 d.appendChild(btn);});
 </script>
+<script>
+(function(){
+var imgs=document.querySelectorAll("article img,.post-banner");
+if(!imgs.length)return;
+var box=document.createElement("div");box.className="lightbox";
+box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");
+box.setAttribute("aria-label","Image viewer");
+box.innerHTML='<button class="lightbox-close" type="button" aria-label="Close">&times;</button>'+
+'<div class="lightbox-stage"><img alt=""></div><div class="lightbox-caption"></div>';
+document.body.appendChild(box);
+var stage=box.querySelector(".lightbox-stage"),view=box.querySelector("img"),
+cap=box.querySelector(".lightbox-caption"),closeBtn=box.querySelector(".lightbox-close");
+var scale=1,tx=0,ty=0,pointers=new Map(),lastTap=0,moved=false;
+function apply(){view.style.transform="translate("+tx+"px,"+ty+"px) scale("+scale+")";
+box.classList.toggle("zoomed",scale>1.01)}
+function reset(){scale=1;tx=0;ty=0;apply()}
+function clamp(){
+var r=view.getBoundingClientRect(),s=stage.getBoundingClientRect();
+var mx=Math.max(0,(r.width-s.width)/2),my=Math.max(0,(r.height-s.height)/2);
+tx=Math.min(mx,Math.max(-mx,tx));ty=Math.min(my,Math.max(-my,ty))}
+function open(src,alt){view.src=src;view.alt=alt||"";cap.textContent=alt||"";
+reset();box.classList.add("open");document.body.classList.add("lightbox-open");
+closeBtn.focus()}
+function close(){box.classList.remove("open");document.body.classList.remove("lightbox-open");
+view.removeAttribute("src");pointers.clear();reset()}
+imgs.forEach(function(im){im.addEventListener("click",function(e){
+e.preventDefault();open(im.currentSrc||im.src,im.alt)})});
+closeBtn.addEventListener("click",close);
+document.addEventListener("keydown",function(e){
+if(e.key==="Escape"&&box.classList.contains("open"))close()});
+stage.addEventListener("wheel",function(e){e.preventDefault();
+scale=Math.min(5,Math.max(1,scale*(e.deltaY<0?1.15:1/1.15)));
+if(scale===1){tx=0;ty=0}apply();clamp();apply()},{passive:false});
+stage.addEventListener("pointerdown",function(e){
+stage.setPointerCapture(e.pointerId);
+pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false});
+stage.addEventListener("pointermove",function(e){
+if(!pointers.has(e.pointerId))return;
+var prev=pointers.get(e.pointerId);
+if(pointers.size===1){
+var dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+if(Math.abs(dx)+Math.abs(dy)>2)moved=true;
+if(scale>1){tx+=dx;ty+=dy;clamp();apply()}
+pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+}else if(pointers.size===2){
+var pts=[...pointers.values()];
+var d0=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+pts=[...pointers.values()];
+var d1=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+if(d0>0){scale=Math.min(5,Math.max(1,scale*d1/d0));
+if(scale===1){tx=0;ty=0}apply();clamp();apply()}
+moved=true;
+}});
+function endPointer(e){
+var wasSingle=pointers.size===1;
+pointers.delete(e.pointerId);
+if(e.type!=="pointerup"||!wasSingle||moved)return;
+var now=Date.now();
+if(now-lastTap<320){ /* double tap: toggle zoom */
+lastTap=0;
+if(scale>1.01)reset();else{scale=2.5;apply()}
+}else{
+lastTap=now;
+if(e.target===stage&&scale<=1.01)setTimeout(function(){
+if(lastTap===now&&box.classList.contains("open"))close()},330);
+}}
+stage.addEventListener("pointerup",endPointer);
+stage.addEventListener("pointercancel",endPointer);
+})();
+</script>
 <script data-goatcounter="https://biomystery.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -167,3 +167,23 @@ div.highlighter-rouge{position:relative}
 .rev-date{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.8rem}
 .rev-commit code{font-size:.78rem;padding:1px 6px;border-radius:6px;background:var(--code-bg)}
 .rev-history-link{margin:8px 0 2px;font-size:.85rem}
+
+/* Image lightbox: click/tap to zoom in-page (no new tab) */
+article img,.post-banner{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.93);
+  display:none;flex-direction:column}
+.lightbox.open{display:flex}
+.lightbox-stage{flex:1;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;touch-action:none;cursor:zoom-out}
+.lightbox-stage img{max-width:100vw;max-height:100%;object-fit:contain;
+  user-select:none;-webkit-user-select:none;-webkit-user-drag:none;
+  will-change:transform}
+.lightbox.zoomed .lightbox-stage{cursor:grab}
+.lightbox.zoomed .lightbox-stage:active{cursor:grabbing}
+.lightbox-close{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.35);
+  background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.lightbox-caption{color:rgba(255,255,255,.85);text-align:center;font-size:.9rem;
+  padding:10px 20px 16px;max-height:22vh;overflow:auto}
+.lightbox-caption:empty{display:none}
+body.lightbox-open{overflow:hidden}
