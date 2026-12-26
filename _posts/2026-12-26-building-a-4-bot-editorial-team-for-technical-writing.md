@@ -17,14 +17,22 @@ contributions:
   - role: Figure 3
     name: Codex CLI 0.179.0 (gpt-6.3-astra) & Writer & Visuals Bot (Grok Bot; underlying model version not exposed)
   - role: Banner
-    name: Grok Bot (built-in image generation; underlying model version not exposed)
+    name: Codex CLI 0.179.0 (gpt-6.3-astra, image_gen)
   - role: Independent Review (Draft)
     name: Codex CLI 0.179.0 (gpt-6.3-astra)
   - role: Independent Review (Outline, Draft & Maintenance Architecture)
     name: Claude Opus 5.6 (Claude Code CLI 2.1.358)
+revisions:
+  - version: "v1.1"
+    date: "2026-12-26"
+    note: "Replaced hero banner with 4-bot editorial workflow illustration and tightened opening paragraph."
+  - version: "v1.0"
+    date: "2026-12-26"
+    note: "Initial publication."
+    commit: "3daafac"
 ---
 
-I built a four-bot editorial team for my technical blog, and I am running it live now. Its sharpest lesson happened on this very post: when I skipped the outline gate, the team produced a full draft I had to halt and rebuild section by section from `outline.md`.
+I built a four-bot editorial team for my technical blog, and I am running it live now.
 
 Anyone working in an agentic style can run a small team like this. The attraction is not more bots; it is **compounding**—turning lessons from each published post into versioned rules and reusable skills so the team improves over time. An informal retrospective after my December 24 GTD post (`v1.0.0`) already fed real rules into the library, while the formalized three-gate, version-tagged workflow (`v2.0.0`) below is running its first live trial on this post (restarted from the approved `outline.md`). Treat the full loop—including Gate 3 evolution and rollback—as design intent under live test, not a proven benchmark.
 
