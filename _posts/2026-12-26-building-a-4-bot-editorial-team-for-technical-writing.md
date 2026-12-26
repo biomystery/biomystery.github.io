@@ -2,7 +2,7 @@
 layout: post
 reading: true
 title: "Building a 4-Bot Editorial Team for Technical Writing"
-date: 2026-12-25
+date: 2026-12-26
 permalink: /blog/building-a-4-bot-editorial-team-for-technical-writing/
 description: "How to run a 4-bot editorial team yourself: four roles, one editor, dual-repo versioned playbooks and skills, privacy-first cross-model review, and three human gates."
 image: /assets/posts/2026-12-25-building-a-4-bot-editorial-team-for-technical-writing/banner.png
