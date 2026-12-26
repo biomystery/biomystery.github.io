@@ -23,6 +23,9 @@ contributions:
   - role: Independent Review (Outline, Draft & Maintenance Architecture)
     name: Claude Opus 5.6 (Claude Code CLI 2.1.358)
 revisions:
+  - version: "v1.3"
+    date: "2026-12-26"
+    note: "Trimmed opening paragraph to an open question on editorial levers and removed redundant disclosure note."
   - version: "v1.2"
     date: "2026-12-26"
     note: "Reframed opening motivation around the AI newsroom experiment, added design rationale for the four-role split and three human gates, and shifted the Discussion and opinion claims to first-person voice."
@@ -37,10 +40,8 @@ revisions:
 
 I built a four-bot editorial team for my technical blog, and I am running it live now.
 
-Anyone working in an agentic style can run a small team like this. My motivation was simple: to test whether organizing AI agents like a real human newsroom actually beats a single general-purpose agent. If an editorial org wins, I think the main lever is **compounding**—turning lessons from each published post into versioned rules and reusable skills so the team improves over time. An informal retrospective after my December 24 GTD post (`v1.0.0`) already fed real rules into the library, while the formalized three-gate, version-tagged workflow (`v2.0.0`) below is running its first live trial on this post (restarted from the approved `outline.md`). Treat the full loop—including Gate 3 evolution and rollback—as design intent under live test, not a proven benchmark.
+Anyone working in an agentic style can run a small team like this. My motivation was simple: to test whether organizing AI agents like a real human newsroom actually beats a single general-purpose agent—and if it can, what levers make the overhead worth it?
 
-*Disclosure: Four original posts were published here between December 19 and December 24, 2026. First-hand claims come from git history, archived drafts, and editorial logs.*
-{:.note}
 
 ## Four roles, one reporting line
 
