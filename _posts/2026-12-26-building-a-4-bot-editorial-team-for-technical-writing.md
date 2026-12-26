@@ -23,6 +23,9 @@ contributions:
   - role: Independent Review (Outline, Draft & Maintenance Architecture)
     name: Claude Opus 5.6 (Claude Code CLI 2.1.358)
 revisions:
+  - version: "v1.2"
+    date: "2026-12-26"
+    note: "Reframed opening motivation around the AI newsroom experiment, added design rationale for the four-role split and three human gates, and shifted the Discussion and opinion claims to first-person voice."
   - version: "v1.1"
     date: "2026-12-26"
     note: "Replaced hero banner with 4-bot editorial workflow illustration and tightened opening paragraph."
@@ -34,14 +37,14 @@ revisions:
 
 I built a four-bot editorial team for my technical blog, and I am running it live now.
 
-Anyone working in an agentic style can run a small team like this. The attraction is not more bots; it is **compounding**—turning lessons from each published post into versioned rules and reusable skills so the team improves over time. An informal retrospective after my December 24 GTD post (`v1.0.0`) already fed real rules into the library, while the formalized three-gate, version-tagged workflow (`v2.0.0`) below is running its first live trial on this post (restarted from the approved `outline.md`). Treat the full loop—including Gate 3 evolution and rollback—as design intent under live test, not a proven benchmark.
+Anyone working in an agentic style can run a small team like this. My motivation was simple: to test whether organizing AI agents like a real human newsroom actually beats a single general-purpose agent. If an editorial org wins, I think the main lever is **compounding**—turning lessons from each published post into versioned rules and reusable skills so the team improves over time. An informal retrospective after my December 24 GTD post (`v1.0.0`) already fed real rules into the library, while the formalized three-gate, version-tagged workflow (`v2.0.0`) below is running its first live trial on this post (restarted from the approved `outline.md`). Treat the full loop—including Gate 3 evolution and rollback—as design intent under live test, not a proven benchmark.
 
 *Disclosure: Four original posts were published here between December 19 and December 24, 2026. First-hand claims come from git history, archived drafts, and editorial logs.*
 {:.note}
 
 ## Four roles, one reporting line
 
-The team divides orchestration, evidence gathering, drafting with visuals, and review with publishing across four resident bots. They coordinate in an internal group chat, while I talk only to the Editor-in-Chief in 1:1 chat.
+The team divides orchestration, evidence gathering, drafting with visuals, and review with publishing across four resident bots. They coordinate in an internal group chat, while I talk only to the Editor-in-Chief in 1:1 chat. I designed it this way to keep each bot's context focused and separate writing from review, while funneling everything through one Editor-in-Chief so I am not arbitrating four competing chat threads.
 
 ![Figure 1 — 4-Bot Editorial Organization: Reporting & Approval Topology](/assets/posts/2026-12-25-building-a-4-bot-editorial-team-for-technical-writing/figure-1-org-topology.png)
 
@@ -69,21 +72,21 @@ Each post follows seven file-backed stages—**Collect → Distill → Structure
 *Figure 2. Seven-stage pipeline across the Private Vault, Private Org Git Repo, stateless External Reviewer, and Public Blog Repo, with three 1:1 human gates.*
 {:.note}
 
-- **Gate 1 — Pre-draft (Outline Sign-off).** A forced human interrupt before drafting. The Editor-in-Chief confirms the `vX.Y.Z` org tag pinned at Collect and brings the core judgment, target reader and promise, and evidence-backed `outline.md` to 1:1 chat; an optional external outline review can run here. Drafting starts only after explicit sign-off.
-- **Gate 2 — Pre-publish (Privacy-First Independent Review & Publish Approval).** Strict order:
+- **Gate 1 — Pre-draft (Outline Sign-off).** I put a hard stop before drafting because fixing a wrong angle in a short outline takes minutes, while fixing it after a full draft means rewriting from scratch. The Editor-in-Chief confirms the `vX.Y.Z` org tag pinned at Collect and brings the core judgment, target reader and promise, and evidence-backed `outline.md` to 1:1 chat; an optional external outline review can run here. Drafting starts only after explicit sign-off.
+- **Gate 2 — Pre-publish (Privacy-First Independent Review & Publish Approval).** I gate publishing here because once a post goes public—or raw notes leave my workspace for an external model—I cannot un-leak private details or undo a factual error. Strict order:
   1. **Local privacy scan and redaction first**, stripping private paths, internal names, or secrets before anything leaves the workspace.
   2. **Bot #4 packages the redacted draft and evidence pack**, running live URL and YAML checks.
   3. **Stateless External Reviewer audit.** A fresh session from another model family—memory off, no project instructions or connectors—audits factual claims and qualifiers. A local CLI is optional: pasting the redacted package into a fresh chat window (with memory, custom instructions, and connectors off) gives the same isolation with less automation.
   4. **Fixes and 1:1 publish approval** before touching `Public Blog Repo`.
-- **Gate 3 — Post-publish Evolution Gate.** After publication, `post lessons` from the vault feed a brief four-bot retro in private group chat (including rule pruning every 3–5 posts). The Editor-in-Chief brings one consolidated proposal to 1:1 chat—**"No change"** is valid. I approve the **exact Git diff** before committing and tagging `vX.Y.Z` in `Private Org Git Repo`, followed by one-way deploy and read-back verification to `Runtime (Outside Git)`.
+- **Gate 3 — Post-publish Evolution Gate.** I want the team to learn from each post without silently mutating its own rules behind my back. After publication, `post lessons` from the vault feed a brief four-bot retro in private group chat (including rule pruning every 3–5 posts). The Editor-in-Chief brings one consolidated proposal to 1:1 chat—**"No change"** is valid. I approve the **exact Git diff** before committing and tagging `vX.Y.Z` in `Private Org Git Repo`, followed by one-way deploy and read-back verification to `Runtime (Outside Git)`.
 
 ## Dual-repo boundaries, decoupled rules, and versioned maintenance
 
-Chats expire and underlying models change. Keeping state outside chat prevents silent drift only when every artifact has **one writable Single Source of Truth (SSOT)** and every downstream copy is strictly one-way.
+Chats expire and underlying models change. In my experience, keeping state outside chat prevents silent drift only when every artifact has **one writable Single Source of Truth (SSOT)** and every downstream copy is strictly one-way.
 
 I split storage into two sources of truth and three read-only targets:
 
-- **Private Org Git Repo (SSOT for Layers 1–2).** Holds **Layer 1** (`roles/` and `workflow/`, the reusable skeleton) and **Layer 2** (`playbooks/` and `skills/`, personal standards and callable skills such as site-matched vector diagrams and an exact `contributions:` ledger). Decoupled rules act like **tailored clothes**: any writer can swap in their own tone and verification habits without rebuilding the bots.
+- **Private Org Git Repo (SSOT for Layers 1–2).** Holds **Layer 1** (`roles/` and `workflow/`, the reusable skeleton) and **Layer 2** (`playbooks/` and `skills/`, personal standards and callable skills such as site-matched vector diagrams and an exact `contributions:` ledger). I think of decoupled rules as **tailored clothes**: any writer can swap in their own tone and verification habits without rebuilding the bots.
 - **Private Vault (SSOT for Layer 3, unversioned).** Holds per-post working files (`drafts/<slug>/` moved to `archive/<slug>/` after publish) plus a **pointer link only → Org Repo**, so rules are never duplicated in the vault.
 - **One-Way Targets (read-only).** `Runtime (Outside Git)` holds live bot profiles and the skills store synced only from a tagged checkout (while `playbooks/` are read directly from that pinned checkout); `Public Blog Repo` receives published posts and figures via Gate 2; and `Public Blueprint Repo` (`blog-editorial-org`) receives **allowlist-only sanitized exports** with **zero private Git history**.
 
@@ -109,15 +112,15 @@ Evolution is tracked solely by **`vX.Y.Z` Git tags + `CHANGELOG.md`** (no redund
 
 ## Discussion: Why build an editorial org when one agent can already do the job?
 
-Recent 2025–2026 engineering guidance favors cautious multi-agent design. [Anthropic's multi-agent guide](https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them) splits by context boundary—independent research and black-box evaluation—while noting **3–10× token overhead**. Its [March harness study](https://www.anthropic.com/research/harness-design-long-running-apps) uses file-backed Planner, Generator, and Evaluator roles; its [coordination patterns](https://claude.com/resources/articles/multi-agent-coordination-patterns) and [August research](https://www.anthropic.com/research/multiagent-systems) favor clear hierarchy. [OpenAI's Agents SDK](https://openai.github.io/openai-agents-js/guides/multi-agent/) contrasts centralized orchestration with peer handoffs, while [Cognition](https://cognition.com/blog/dont-build-multi-agents) (June 2025) warns that parallel subagents fracture shared context.
+Before building this, I looked at recent 2025–2026 engineering guidance, and most of it argues for cautious multi-agent design. [Anthropic's multi-agent guide](https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them) splits by context boundary—independent research and black-box evaluation—while noting **3–10× token overhead**. Its [March harness study](https://www.anthropic.com/research/harness-design-long-running-apps) uses file-backed Planner, Generator, and Evaluator roles; its [coordination patterns](https://claude.com/resources/articles/multi-agent-coordination-patterns) and [August research](https://www.anthropic.com/research/multiagent-systems) favor clear hierarchy. [OpenAI's Agents SDK](https://openai.github.io/openai-agents-js/guides/multi-agent/) contrasts centralized orchestration with peer handoffs, while [Cognition](https://cognition.com/blog/dont-build-multi-agents) (June 2025) warns that parallel subagents fracture shared context.
 
-That raises the sharpest objection: **when a single strong agent can research, draft, and polish a post in one sitting, why build an editorial org at all?** On a single run—especially a one-off note or cold start—one agent wins on speed, latency, and token cost. Role-based splits also carry Anthropic's "telephone game" risk of lost handoff context, which our file-backed handoffs mitigate but have not yet proven at scale.
+Reading those warnings brought me right back to my opening question: **when a single strong agent can research, draft, and polish a post in one sitting, does an editorial org actually beat it?** On a single run—especially a one-off note or cold start—I think one agent still wins on speed, latency, and token cost. Role-based splits also carry Anthropic's "telephone game" risk of lost handoff context, which my file-backed handoffs try to mitigate, though I have not yet proved that at scale.
 
-The case for an org is **long-term compounding across recurring posts**, not single-shot speed:
+To me, the real case for an org is **long-term compounding across recurring posts**, not single-shot speed. Three things make me think the trade-off is worth testing:
 
-- **Bias isolation:** Separating drafting from review stops the writer from defending its own framing or glossing over weak evidence.
-- **Independent cross-model perspective:** A stateless reviewer from another model family catches factual regressions and overstatements that one self-reviewing thread misses.
-- **Specialist memory and skill accumulation:** Role-scoped `playbooks/`, verification checklists, and reusable skills compound across posts via Gate 3 instead of resetting every chat.
+- **Bias isolation:** I want drafting separated from review so the writer stops defending its own framing or glossing over weak evidence.
+- **Independent cross-model perspective:** I rely on a stateless reviewer from another model family to catch factual regressions and overstatements that one self-reviewing thread misses.
+- **Specialist memory and skill accumulation:** I want role-scoped `playbooks/`, verification checklists, and reusable skills to compound across posts via Gate 3 instead of resetting every chat.
 
 To test that bet, I will log `v1.0.0`, `v2.0.0`, and standalone-agent runs on rework rounds, editing time, external blockers caught, and recurrence of past bugs—and prune `playbooks/` every three to five posts to avoid rule bloat.
 
