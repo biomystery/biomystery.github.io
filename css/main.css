@@ -239,11 +239,10 @@ footer.site nav{align-items:center}
 .footer-rss{font-size:1.02rem;font-weight:650;color:var(--primary)}
 .footer-rss svg{width:20px;height:20px}
 
-/* Prev / next post navigation */
-.post-nav{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:40px 0 20px}
-.post-nav-link{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--muted);color:var(--foreground)}
+/* Prev / next post navigation: one compact row at every width */
+.post-nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:28px 0 14px}
+.post-nav-link{display:flex;flex-direction:column;gap:2px;min-width:0;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--muted);color:var(--foreground)}
 .post-nav-link:hover{border-color:var(--primary);text-decoration:none}
 .post-nav-next{text-align:right;align-items:flex-end}
-.post-nav-label{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;color:var(--text-muted)}
-.post-nav-title{font-weight:650;line-height:1.4}
-@media (max-width:640px){.post-nav{grid-template-columns:1fr}}
+.post-nav-label{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.68rem;line-height:1.2;color:var(--text-muted);white-space:nowrap}
+.post-nav-title{display:block;max-width:100%;font-size:.82rem;font-weight:650;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
