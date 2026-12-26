@@ -5,7 +5,7 @@ title: "Google NotebookLM after Gemini Pro 3 surprised me: Infographic + Slide d
 date: 2025-11-22
 permalink: /blog/google-notebooklm-after-gemini-pro-3/
 image: /assets/posts/2025-11-22-google-notebooklm-after-gemini-pro-3/banner.webp
-tags: [ai-tools, productivity]
+tags: [productivity]
 contributions:
   - role: Idea & draft
     name: Frank Cheng

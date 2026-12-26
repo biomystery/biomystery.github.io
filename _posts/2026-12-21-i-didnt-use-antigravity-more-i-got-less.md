@@ -5,7 +5,7 @@ title: "I didn't use Antigravity more. I just got less."
 date: 2026-12-21
 permalink: /blog/i-didnt-use-antigravity-more-i-got-less/
 image: /assets/posts/2026-12-21-i-didnt-use-antigravity-more-i-got-less/banner.webp
-tags: [agentic-ai, developer-tools, antigravity, observability, quota]
+tags: [agentic-ai, developer-tools]
 contributions:
   - role: Idea & data
     name: Frank Cheng (local agy session logs)
