@@ -7,12 +7,12 @@ layout: default
 {% if page.image %}<img class="post-banner" src="{{ page.image }}" alt="">{% endif %}
 <article>{{ content }}</article>
 {% if page.contributions %}
-<section class="contributions">
-<h2>Contributions</h2>
+<details class="contributions">
+<summary>Contributions</summary>
 <ul>
 {% for c in page.contributions %}<li><strong>{{ c.role }}:</strong> {{ c.name | markdownify | remove: "<p>" | remove: "</p>" }}</li>
 {% endfor %}</ul>
-</section>
+</details>
 {% endif %}
 {% if page.revisions %}
 {% assign latest_rev = page.revisions.first %}
