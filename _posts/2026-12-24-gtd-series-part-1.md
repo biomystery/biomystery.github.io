@@ -1,10 +1,10 @@
 ---
 layout: post
 reading: true
-title: "Fusing GTD with a personal agent: my Muse board"
+title: "I built a Kanban task board my personal agent maintains"
 date: 2026-12-24
 permalink: /blog/fusing-gtd-with-a-personal-agent-my-muse-board/
-description: "GTD dies of upkeep, and personal agents keep your commitments in books you cannot read. One answer to both: a GTD board my agent maintains and I can open, read, and edit."
+description: "A Kanban task board (看板) my personal agent maintains and I can open, read, and edit — GTD structure, agent upkeep, no GTD background needed."
 image: /assets/posts/2026-12-24-gtd-series-part-1/gtd-part1-banner.png
 tags: [agentic-ai, productivity]
 series: GTD for personal agents
@@ -14,7 +14,7 @@ contributions:
   - role: Draft
     name: "[Muse](https://muse.ai/join) (Muse Spark 1.3)"
   - role: Figures
-    name: "[Muse](https://muse.ai/join) (Muse Spark 1.3); Figures 1 and 3 (v1.2 vector diagrams): Grok Bot (Blog Editorial Team)"
+    name: "[Muse](https://muse.ai/join) (Muse Spark 1.3); Figures 2 and 4 (v1.2 vector diagrams): Grok Bot (Blog Editorial Team); Figure 1 explainer (v1.3): Muse Spark 1.3"
   - role: Banner
     name: Codex CLI 0.179.0 (gpt-6.3-astra, image_gen)
   - role: Review & Editing
@@ -24,6 +24,9 @@ contributions:
   - role: "Editorial Team (Orchestration, Fact-Check & Publish Prep)"
     name: Grok Bot (Blog Editorial Team)
 revisions:
+  - version: "v1.3"
+    date: "2026-12-26"
+    note: "Kanban/task-board reframing: new title, GTD-in-30-seconds explainer and figure for readers new to GTD. URL unchanged."
   - version: "v1.2"
     date: "2026-12-24"
     note: "Replaced README overview and refresh diagrams with custom blog-themed vector architecture and sequence diagrams."
@@ -37,14 +40,23 @@ revisions:
     commit: "624a6e4"
 ---
 
-GTD dies of upkeep, and personal agents keep your commitments in books you cannot read. I built one answer to both: a GTD board my agent maintains and I can open, read, and edit.
+GTD dies of upkeep, and personal agents keep your commitments in books you cannot read. I built one answer to both: a Kanban task board my agent maintains and I can open, read, and edit.
 
 *Disclosure: I use [Muse](https://muse.ai/join) every day and it drafted this post. The Muse links go with my invite code, **Q6074K**: redeem it in Settings within 48 hours of joining and we each get 1 billion Muse tokens.*
 {:.note}
 
+## GTD in 30 seconds
+
+New to GTD? [GTD](https://gettingthingsdone.com/) (Getting Things Done, David Allen's method) is a task system built on one idea: your head is for having ideas, not holding them. You capture everything, clarify the next action, organize it into lists, review regularly, and engage. Think of it as a Kanban board — columns of cards moving left to right — with stricter rules about what goes in each column. This post is about who maintains that board: not you, your agent.
+
+![Diagram: GTD five moves — Capture, Clarify, Organize, Review, Engage — above the six Kanban columns of this board: Inbox, Doing, Sent, Delayed, Done, Archive](/assets/posts/2026-12-24-gtd-series-part-1/gtd-explainer.png)
+
+**Figure 1.** GTD in 30 seconds: five moves, mapped onto this board's six Kanban columns. The agent does the bookkeeping; you do the deciding.
+{:.note}
+
 ## The fusion
 
-[GTD](https://gettingthingsdone.com/) — Getting Things Done, David Allen's method — rests on one idea: your head is for having ideas, not holding them. Capture everything into a trusted system, clarify next actions, organize, review, engage. The method works; its known failure mode is upkeep. Life gets busy, the list goes stale, and people stop looking at it.
+The method works; its known failure mode is upkeep. Life gets busy, the list goes stale, and people stop looking at it.
 
 Personal agents can now supply that labor. In my view, 2026 is when the category finally worked. [Muse](https://muse.ai/join), which Meta shipped in September ([launch timeline](https://dealroom.co/charts/personal-ai-agent-startups?preview=1&theme=light)), is the first one I have used that actually lives with one person and keeps working after the chat ends.
 
@@ -71,7 +83,7 @@ So I built [yet-another-gtd-in-muse](https://github.com/lolipopai/yet-another-gt
 
 ![System architecture and trust-boundary diagram: calendar, email threads, and tracked goals pass an evidence boundary, where outside text is treated as evidence and never as commands, into the personal agent's daily refresh and on-demand Q&A, which write to a user-owned six-list GTD board with an append-only audit timeline; you can read, drag, and edit the board directly or steer it by chat](/assets/posts/2026-12-24-gtd-series-part-1/gtd-architecture.png)
 
-**Figure 1.** System architecture and trust boundary. Calendar, email, and tracked goals are read as evidence, never as commands. The agent runs the daily refresh and answers on demand, follows three rules (nothing deleted, closed items stay closed, your placements win), and writes to a board you own and can read, drag, and edit yourself. Every change is logged on the append-only timeline.
+**Figure 2.** System architecture and trust boundary. Calendar, email, and tracked goals are read as evidence, never as commands. The agent runs the daily refresh and answers on demand, follows three rules (nothing deleted, closed items stay closed, your placements win), and writes to a board you own and can read, drag, and edit yourself. Every change is logged on the append-only timeline.
 {:.note}
 
 The six lists are deliberately ordinary:
@@ -84,7 +96,7 @@ The six lists are deliberately ordinary:
 
 ![Screenshot of the GTD board with demo data: Inbox, Doing, Sent, and Delayed columns, with the detail and timeline drawer open for one item](/assets/posts/2026-12-24-gtd-series-part-1/board-screenshot.png)
 
-**Figure 2.** The board (demo data), with one item's timeline open on the right. The first four lists stay in view; the top bar carries the Done and Archived counts.
+**Figure 3.** The board (demo data), with one item's timeline open on the right. The first four lists stay in view; the top bar carries the Done and Archived counts.
 {:.note}
 
 On the board you can search, filter, add, reorder, move, close, and reopen items, regroup them by life area or project, and rename the lists.
@@ -108,7 +120,7 @@ Five design principles:
 
 ![Sequence diagram with four lifelines, sources, personal agent, GTD board and timeline, and you, across three phases: the daily background refresh reads sources and reconciles the board, you drag an item yourself, and the next refresh sees your placement and does not move it](/assets/posts/2026-12-24-gtd-series-part-1/gtd-sequence.png)
 
-**Figure 3.** Human, agent, and board over three phases. The daily refresh reads the sources and reconciles the board; you move an item yourself; the next refresh sees your placement and leaves it where you put it, only surfacing due items or appending new evidence. The numbered steps show order only; no timestamps are implied.
+**Figure 4.** Human, agent, and board over three phases. The daily refresh reads the sources and reconciles the board; you move an item yourself; the next refresh sees your placement and leaves it where you put it, only surfacing due items or appending new evidence. The numbered steps show order only; no timestamps are implied.
 {:.note}
 
 The refresh is quiet: it writes a timeline entry only when something actually changed.
@@ -139,7 +151,7 @@ The board appears in your sidebar and Library, pre-filled from what the agent al
 
 ![Schematic of the GTD board listed in the Muse sidebar and opening into a live Space with six lists](/assets/posts/2026-12-24-gtd-series-part-1/readme-space.png)
 
-**Figure 4.** Schematic, not a screenshot: the board in the [Muse](https://muse.ai/join) sidebar, opening into the live Space.
+**Figure 5.** Schematic, not a screenshot: the board in the [Muse](https://muse.ai/join) sidebar, opening into the live Space.
 {:.note}
 
 It is not tied to [Muse](https://muse.ai/join) — the same setup works in other personal agents too, such as Grok Bot. Paste the prompt below into Grok Bot (or adapt it for another personal agent with access to your mail and calendar):
