@@ -23,6 +23,9 @@ contributions:
   - role: Independent Review (Outline, Draft & Maintenance Architecture)
     name: Claude Opus 5.6 (Claude Code CLI 2.1.358)
 revisions:
+  - version: "v1.4"
+    date: "2026-12-27"
+    note: "Merged opening paragraphs, added academic-style inline references to every figure and table, removed the manual-limits section, and updated Discussion with an open experimental framing comparing the 4-bot org against a single agent with the same external layer."
   - version: "v1.3.1"
     date: "2026-12-26"
     note: "Added the blog-editorial-org repository link with inline GitHub icon to the opening sentence and matched the closing blueprint link."
@@ -41,14 +44,11 @@ revisions:
     commit: "3daafac"
 ---
 
-I built a four-bot editorial team for my technical blog, and I am running it live now (<a href="https://github.com/biomystery/blog-editorial-org"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" style="display:inline-block;vertical-align:-2px;fill:currentColor;margin-right:4px;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path></svg>blog-editorial-org</a>).
-
-Anyone working in an agentic style can run a small team like this. My motivation was simple: to test whether organizing AI agents like a real human newsroom actually beats a single general-purpose agent—and if it can, what levers make the overhead worth it?
-
+I built a four-bot editorial team for my technical blog, and I am running it live now (<a href="https://github.com/biomystery/blog-editorial-org"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" style="display:inline-block;vertical-align:-2px;fill:currentColor;margin-right:4px;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path></svg>blog-editorial-org</a>). My motivation was simple: to test whether organizing AI agents like a real human newsroom actually beats a single general-purpose agent—and if it can, what levers make the overhead worth it?
 
 ## Four roles, one reporting line
 
-The team divides orchestration, evidence gathering, drafting with visuals, and review with publishing across four resident bots. They coordinate in an internal group chat, while I talk only to the Editor-in-Chief in 1:1 chat. I designed it this way to keep each bot's context focused and separate writing from review, while funneling everything through one Editor-in-Chief so I am not arbitrating four competing chat threads.
+The team divides orchestration, evidence gathering, drafting with visuals, and review with publishing across four resident bots. They coordinate in an internal group chat, while I talk only to the Editor-in-Chief in 1:1 chat (Figure 1). I designed it this way to keep each bot's context focused and separate writing from review, while funneling everything through one Editor-in-Chief so I am not arbitrating four competing chat threads.
 
 ![Figure 1 — 4-Bot Editorial Organization: Reporting & Approval Topology](/assets/posts/2026-12-25-building-a-4-bot-editorial-team-for-technical-writing/figure-1-org-topology.png)
 
@@ -65,11 +65,11 @@ The team divides orchestration, evidence gathering, drafting with visuals, and r
 *Table 1. Role boundaries and hard constraints across the four-bot editorial team.*
 {:.note}
 
-Two rules tie the roles together: **single-line reporting** (specialists resolve overlap through the Editor-in-Chief) and **token discipline** (handoffs pass file paths and short objectives instead of full drafts).
+Two rules tie the roles in Table 1 together: **single-line reporting** (specialists resolve overlap through the Editor-in-Chief) and **token discipline** (handoffs pass file paths and short objectives instead of full drafts).
 
 ## The Collect-to-Feedback pipeline and three human gates
 
-Each post follows seven file-backed stages—**Collect → Distill → Structure → Draft & Illustrate → Independent Review → Publish → Feedback (Post-mortem)**—governed by three 1:1 human gates.
+Each post follows seven file-backed stages—**Collect → Distill → Structure → Draft & Illustrate → Independent Review → Publish → Feedback (Post-mortem)**—governed by three 1:1 human gates (Figure 2).
 
 ![Figure 2 — Collect-to-Feedback Editorial Pipeline & Three Human Gates](/assets/posts/2026-12-25-building-a-4-bot-editorial-team-for-technical-writing/figure-2-editorial-pipeline.png)
 
@@ -88,7 +88,7 @@ Each post follows seven file-backed stages—**Collect → Distill → Structure
 
 Chats expire and underlying models change. In my experience, keeping state outside chat prevents silent drift only when every artifact has **one writable Single Source of Truth (SSOT)** and every downstream copy is strictly one-way.
 
-I split storage into two sources of truth and three read-only targets:
+I split storage into two sources of truth and three read-only targets (Figure 3):
 
 - **Private Org Git Repo (SSOT for Layers 1–2).** Holds **Layer 1** (`roles/` and `workflow/`, the reusable skeleton) and **Layer 2** (`playbooks/` and `skills/`, personal standards and callable skills such as site-matched vector diagrams and an exact `contributions:` ledger). I think of decoupled rules as **tailored clothes**: any writer can swap in their own tone and verification habits without rebuilding the bots.
 - **Private Vault (SSOT for Layer 3, unversioned).** Holds per-post working files (`drafts/<slug>/` moved to `archive/<slug>/` after publish) plus a **pointer link only → Org Repo**, so rules are never duplicated in the vault.
@@ -107,26 +107,19 @@ Evolution is tracked solely by **`vX.Y.Z` Git tags + `CHANGELOG.md`** (no redund
 2. **Condensation introduced factual regressions.** On December 24, cutting [GTD Part 1](https://biomystery.github.io/blog/fusing-gtd-with-a-personal-agent-my-muse-board/) by ~33% (2,188 to ~1,462 words) overstated "agent-vendor agnostic" as "vendor-independent" and dropped scheduled tasks in `Sent`. After [Muse](https://muse.ai/join) Spark 1.3 (invite code `Q6074K`) drafted and Claude Opus 5.6 edited before the cut, Codex CLI 0.179.0 (`gpt-6.3-astra`) caught both errors. New rule: cuts over 20% trigger a fresh external fact check.
 3. **Open group-chat asks produced overlapping lists.** Brainstorming directly in group chat returned competing topic lists. Single-line reporting fixed that—even in Gate 3, specialists discuss in group chat while only the Editor-in-Chief brings one consolidated proposal to me.
 
-## What still breaks—and stays manual
-
-- **Outline sign-off takes real time.** Front-loading judgment to Gate 1 still takes several rounds on `outline.md`.
-- **Mobile sync lag.** Private vault edits can stall syncing to my phone, so drafts still attach as `.md` files in chat.
-- **Editorial taste and publish control.** Core judgment, figure comparisons, and shipping timing stay mine.
-- **Verification friction.** Live URL checks, YAML validation, privacy scans, and runtime read-back checks slow releases, but remain necessary.
-
 ## Discussion: Why build an editorial org when one agent can already do the job?
 
 Before building this, I looked at recent 2025–2026 engineering guidance, and most of it argues for cautious multi-agent design. [Anthropic's multi-agent guide](https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them) splits by context boundary—independent research and black-box evaluation—while noting **3–10× token overhead**. Its [March harness study](https://www.anthropic.com/research/harness-design-long-running-apps) uses file-backed Planner, Generator, and Evaluator roles; its [coordination patterns](https://claude.com/resources/articles/multi-agent-coordination-patterns) and [August research](https://www.anthropic.com/research/multiagent-systems) favor clear hierarchy. [OpenAI's Agents SDK](https://openai.github.io/openai-agents-js/guides/multi-agent/) contrasts centralized orchestration with peer handoffs, while [Cognition](https://cognition.com/blog/dont-build-multi-agents) (June 2025) warns that parallel subagents fracture shared context.
 
-Reading those warnings brought me right back to my opening question: **when a single strong agent can research, draft, and polish a post in one sitting, does an editorial org actually beat it?** On a single run—especially a one-off note or cold start—I think one agent still wins on speed, latency, and token cost. Role-based splits also carry Anthropic's "telephone game" risk of lost handoff context, which my file-backed handoffs try to mitigate, though I have not yet proved that at scale.
+Those warnings bring me right back to my opening question—and honestly, I do not know yet whether this four-bot organization will beat a single strong agent paired with the exact same external persistence layer. Individual agents from frontier labs are getting stronger fast, and on a single run—especially a one-off note or cold start—one agent already wins on speed, latency, and token cost. Role-based splits also carry Anthropic's "telephone game" risk of lost handoff context, which file-backed handoffs try to mitigate but have not yet proved at scale.
 
-To me, the real case for an org is **long-term compounding across recurring posts**, not single-shot speed. Three things make me think the trade-off is worth testing:
+If the multi-bot org does pull ahead, I expect it will come from **long-term compounding across recurring posts** rather than single-shot speed, on three specific fronts:
 
-- **Bias isolation:** I want drafting separated from review so the writer stops defending its own framing or glossing over weak evidence.
-- **Independent cross-model perspective:** I rely on a stateless reviewer from another model family to catch factual regressions and overstatements that one self-reviewing thread misses.
-- **Specialist memory and skill accumulation:** I want role-scoped `playbooks/`, verification checklists, and reusable skills to compound across posts via Gate 3 instead of resetting every chat.
+- **Bias isolation:** separating drafting from review so the writer stops defending its own framing or glossing over weak evidence.
+- **Independent cross-model perspective:** using a stateless reviewer from another model family to catch factual regressions and overstatements that one self-reviewing thread misses.
+- **Specialist memory and skill accumulation:** letting role-scoped rules and reusable skills compound across posts instead of resetting every chat.
 
-To test that bet, I will log `v1.0.0`, `v2.0.0`, and standalone-agent runs on rework rounds, editing time, external blockers caught, and recurrence of past bugs—and prune `playbooks/` every three to five posts to avoid rule bloat.
+Right now, I am treating this as an open experiment. I want to run more real writing cycles and see where the four-bot team actually wins—and where a single agent with the same external layer is enough. To keep myself honest, I will log `v1.0.0`, `v2.0.0`, and standalone-agent runs on rework rounds, editing time, external blockers caught, and recurrence of past bugs, while pruning `playbooks/` every three to five posts to avoid rule bloat.
 
 ## You can run this yourself
 
