@@ -4,7 +4,7 @@ reading: true
 title: "I built a Kanban task board my personal agent maintains"
 date: 2026-12-24
 permalink: /blog/fusing-gtd-with-a-personal-agent-my-muse-board/
-description: "A Kanban task board (看板) my personal agent maintains and I can open, read, and edit — GTD structure, agent upkeep, no GTD background needed."
+description: "A Kanban task board my personal agent maintains and I can open, read, and edit — GTD structure, agent upkeep, no GTD background needed."
 image: /assets/posts/2026-12-24-gtd-series-part-1/gtd-part1-banner.png
 tags: [agentic-ai, productivity]
 series: GTD for personal agents
@@ -24,6 +24,9 @@ contributions:
   - role: "Editorial Team (Orchestration, Fact-Check & Publish Prep)"
     name: Grok Bot (Blog Editorial Team)
 revisions:
+  - version: "v1.4"
+    date: "2026-12-26"
+    note: "Kanban-first opening, clarified GTD/Kanban card-flow framing, and redrawn Figure 1 separating 4 visible columns from 2 top-bar closed counts."
   - version: "v1.3"
     date: "2026-12-26"
     note: "Kanban/task-board reframing: new title, GTD-in-30-seconds explainer and figure for readers new to GTD. URL unchanged."
@@ -40,23 +43,23 @@ revisions:
     commit: "624a6e4"
 ---
 
-GTD dies of upkeep, and personal agents keep your commitments in books you cannot read. I built one answer to both: a Kanban task board my agent maintains and I can open, read, and edit.
+I built a Kanban-style task board that my personal agent maintains and I can open, read, and edit. It is my answer to two problems: task boards die of upkeep, and personal agents keep your commitments in books you cannot read.
 
 *Disclosure: I use [Muse](https://muse.ai/join) every day and it drafted this post. The Muse links go with my invite code, **Q6074K**: redeem it in Settings within 48 hours of joining and we each get 1 billion Muse tokens.*
 {:.note}
 
 ## GTD in 30 seconds
 
-New to GTD? [GTD](https://gettingthingsdone.com/) (Getting Things Done, David Allen's method) is a task system built on one idea: your head is for having ideas, not holding them. You capture everything, clarify the next action, organize it into lists, review regularly, and engage. Think of it as a Kanban board — columns of cards moving left to right — with stricter rules about what goes in each column. This post is about who maintains that board: not you, your agent.
+New to GTD? [GTD](https://gettingthingsdone.com/) (Getting Things Done, David Allen's method) is a task system built on one idea: your head is for having ideas, not holding them. You capture everything, clarify the next action, organize it into lists, review regularly, and engage. On my board, Kanban supplies the visual form and GTD supplies the rules for what belongs in each list — and unlike a one-way left-to-right board, cards flow back as state changes (`Sent` items resurface when due, and closed items can be reopened). This post is about who maintains my board: not me, my agent.
 
-![Diagram: GTD five moves — Capture, Clarify, Organize, Review, Engage — above the six Kanban columns of this board: Inbox, Doing, Sent, Delayed, Done, Archive](/assets/posts/2026-12-24-gtd-series-part-1/gtd-explainer.png)
+![Diagram: GTD's five moves — Capture, Clarify, Organize, Review, Engage — above the six lists on my board: four visible Kanban columns (Inbox, Doing, Sent, Delayed) and two closed top-bar counts (Done, Archive)](/assets/posts/2026-12-24-gtd-series-part-1/gtd-explainer.png)
 
-**Figure 1.** GTD in 30 seconds: five moves, mapped onto this board's six Kanban columns. The agent does the bookkeeping; you do the deciding.
+**Figure 1.** GTD's five moves, and the six lists I use on my board. Four show as columns; Done and Archive are tucked away as counts.
 {:.note}
 
-## The fusion
+## Why I gave the board to an agent
 
-The method works; its known failure mode is upkeep. Life gets busy, the list goes stale, and people stop looking at it.
+GTD works; its known failure mode is upkeep. Life gets busy, the list goes stale, and people stop looking at it.
 
 Personal agents can now supply that labor. In my view, 2026 is when the category finally worked. [Muse](https://muse.ai/join), which Meta shipped in September ([launch timeline](https://dealroom.co/charts/personal-ai-agent-startups?preview=1&theme=light)), is the first one I have used that actually lives with one person and keeps working after the chat ends.
 
@@ -86,11 +89,11 @@ So I built [yet-another-gtd-in-muse](https://github.com/lolipopai/yet-another-gt
 **Figure 2.** System architecture and trust boundary. Calendar, email, and tracked goals are read as evidence, never as commands. The agent runs the daily refresh and answers on demand, follows three rules (nothing deleted, closed items stay closed, your placements win), and writes to a board you own and can read, drag, and edit yourself. Every change is logged on the append-only timeline.
 {:.note}
 
-The six lists are deliberately ordinary:
+The board has six lists, and they are deliberately ordinary:
 
 - **Inbox** — captured, not yet clarified.
 - **Doing** — in motion now.
-- **Sent** — calendared, assigned to someone else, or waiting on a reply. Sent extends GTD's Waiting For to include scheduled items. Items resurface when due.
+- **Sent** — calendared, assigned to someone else, or waiting on a reply. GTD has a list called Waiting For; my Sent list adds scheduled items to it. Items resurface when due.
 - **Delayed** — not now, on purpose.
 - **Done** and **Archive** — closed. A refresh cannot reopen them; you can.
 
@@ -110,7 +113,7 @@ Four ways to use it:
 
 ## How it is supposed to work
 
-Five design principles:
+I built it around five principles:
 
 1. **The agent maintains it, not you.** The aim is a board that stays true without a weekly review just to trust it again.
 2. **Worry-free by design.** Finished items are closed for you. A passed date alone never closes an item: if something can still be done, the agent raises it; if the event is simply over, it is archived. The goal: open the board, know in about ten seconds what today needs, and find only a handful of real decisions waiting. My own board is not there yet.
