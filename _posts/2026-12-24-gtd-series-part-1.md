@@ -6,7 +6,7 @@ date: 2026-12-24
 permalink: /blog/fusing-gtd-with-a-personal-agent-my-muse-board/
 description: "A Kanban task board my personal agent maintains and I can open, read, and edit — GTD structure, agent upkeep, no GTD background needed."
 image: /assets/posts/2026-12-24-gtd-series-part-1/gtd-part1-banner.png
-tags: [agentic-ai, productivity]
+tags: [agentic-ai, productivity, personal-ai-systems]
 series: GTD for personal agents
 contributions:
   - role: Idea & requirements

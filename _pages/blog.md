@@ -4,6 +4,8 @@ title: Blog
 permalink: /blog/
 ---
 
+<p class="lede">Agent and data systems, written in public by a computational biologist — where science, AI, and engineering meet.</p>
+
 <p><a href="/blog/tags/">Browse by tag →</a></p>
 
 {% if site.posts.size > 0 %}

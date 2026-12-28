@@ -58,6 +58,10 @@ p{margin:0 0 1.1em}
   padding:11px 22px;border-radius:999px;transition:box-shadow .3s ease}
 .btn:hover{text-decoration:none;box-shadow:0 0 10px var(--glow),0 0 20px var(--glow)}
 .btn.ghost{background:transparent;color:var(--primary);border:1px solid var(--primary);margin-left:10px}
+.hero-actions{display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+.hero-actions .btn{white-space:nowrap}
+.hero-actions .btn.ghost{margin:0}
+@media (max-width:640px){.hero-actions{gap:8px}.hero-actions .btn{padding:9px 14px;font-size:.92rem}}
 article img{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--border);
   background:var(--surface);box-shadow:0 1px 3px rgba(0,51,102,.06)}
 article p:has(>img){margin:1.6em 0 .6em;text-align:center}
