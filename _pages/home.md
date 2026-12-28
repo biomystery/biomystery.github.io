@@ -3,4 +3,4 @@ layout: home
 permalink: /
 ---
 
-I build agent + data systems — governance, observability, and personal AI systems people can actually inspect and own. Background in computational biology and biotech data platforms. Notes written in public.
+I work at the intersection of science, AI, and engineering. Fifteen years in computational biology and multi-omics — 25+ publications in Cell, Nature Genetics, and beyond — now building agent + data systems people can actually inspect and own. The publications are the science; the blog is the engineering, written in public.
