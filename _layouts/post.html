@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<p class="post-meta">{{ page.date | date: '%Y-%m-%d' }}{% if page.revisions and page.revisions.size > 0 %} · Updated {{ page.revisions.first.date }}{% endif %}</p>
+{% assign words = content | strip_html | number_of_words %}{% assign read_mins = words | plus: 199 | divided_by: 200 %}<p class="post-meta">{{ page.date | date: '%Y-%m-%d' }}{% if page.revisions and page.revisions.size > 0 %} · Updated {{ page.revisions.first.date }}{% endif %} · {{ read_mins }} min read</p>
 <h1 class="page-title">{{ page.title }}</h1>
 {% if page.tags %}<p class="tag-row">{% for tag in page.tags %}<a class="tag-chip" href="/blog/tags/#{{ tag }}">{{ tag }}</a>{% endfor %}</p>{% endif %}
 {% if page.image %}<img class="post-banner" src="{{ page.image }}" alt="">{% endif %}
