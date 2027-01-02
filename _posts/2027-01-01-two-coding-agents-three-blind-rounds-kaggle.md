@@ -34,11 +34,12 @@ revisions:
     commit: "a8a1929"
 ---
 
+> **TL;DR.** I gave the same Kaggle breast-cancer progression task to two coding agents, Claude and Codex, in three blind rounds where neither route could see the other. Public scores were Claude 0.70 / 0.69 / 0.70 and Codex 0.67 / 0.67 / 0.66 across V1–V3. Both reached a good level quickly; the harder limit seemed to be the competition data itself, where scores cap around 0.7x. This post records what each route did and what I observed, without claiming which model is generally stronger.
+
 ## 0. Background
 
 I ran this mainly to learn how a Kaggle machine-learning competition works. What I found is that AI coding agents can already reach a good level on a real competition task. At the same time, the competition itself seems to have structural limits: scores appear to cap around 0.7x, which suggests some of the factors that decide progression are not captured in the data, and cannot be predicted from it.
 
-> **TL;DR.** I gave the same Kaggle breast-cancer progression task to two coding agents, Claude and Codex, in three blind rounds where neither route could see the other. Public scores were Claude 0.70 / 0.69 / 0.70 and Codex 0.67 / 0.67 / 0.66 across V1–V3. Both reached a good level quickly; the harder limit seemed to be the competition data itself, where scores cap around 0.7x. This post records what each route did and what I observed, without claiming which model is generally stronger.
 
 **Contents**
 
