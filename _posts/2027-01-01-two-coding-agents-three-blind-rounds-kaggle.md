@@ -87,40 +87,40 @@ Day 0 is treatment start. The recorded outcome is progression, or [right-censori
 
 Each patient contributes medical history, baseline data, and records through Day 99 after treatment start, inclusive. Everyone in the analysis remained progression-free beyond Day 99. The task is to rank progression risk after that [landmark](https://pmc.ncbi.nlm.nih.gov/articles/PMC5711994/) (Putter & van Houwelingen, 2017), roughly the point at which early response and tolerability information has accumulated.
 
-In the training set, 606 of 1,146 patients (53%) have recorded progression after Day 99 and 540 are right-censored; the [Kaplan–Meier](https://en.wikipedia.org/wiki/Kaplan%E2%80%93Meier_estimator) (Kaplan & Meier, 1958) median progression time is Day 1,108 from treatment start, with about 82% progression-free at one year and 63% at two years (Figure 1).
+In the training set, 606 of 1,146 patients (53%) have recorded progression after Day 99 and 540 are right-censored; the [Kaplan–Meier](https://en.wikipedia.org/wiki/Kaplan%E2%80%93Meier_estimator) (Kaplan & Meier, 1958) median progression time is Day 1,108 from treatment start, with about 82% progression-free at one year and 63% at two years ([Figure 1](#figure-1)).
 
-![Figure 1. Kaplan–Meier progression-free curve from the Day-99 landmark](/assets/posts/2027-01-01-two-coding-agents-three-blind-rounds-kaggle/figure-1-km-progression.png)
+![Figure 1. Kaplan–Meier progression-free curve from the Day-99 landmark](/assets/posts/2027-01-01-two-coding-agents-three-blind-rounds-kaggle/figure-1-km-progression.png){:#figure-1}
 
 **Figure 1.** Kaplan–Meier progression-free curve for the training set from the Day-99 landmark. The horizontal axis shows days since treatment start (Day 0), not days since the landmark; the curve begins at the Day-99 landmark, where every patient was still progression-free. Dark blue line: progression-free proportion. Shaded band: 95% confidence interval. Numbers below the axis: patients at risk.
 {: .note}
 
-The fields cover history, metastatic sites, prior treatment, [ECOG](https://ecog-acrin.org/resources/ecog-performance-status/) (Oken et al., 1982) status, questionnaires, vital signs, and ECG — no images, genomics, or routine labs. Some are anonymized (`METALOC1`–`METALOC6` for metastatic sites, `RECSTATUS1`–`RECSTATUS3` for receptor status), so individual columns cannot always be read clinically. Completeness varies sharply: baseline and therapy fields cover essentially all patients (100%, with 98–100% of cells non-missing); questionnaires (77–78% of patients), ECG (81%), and prior-treatment records (52–63%) are sparser; serious adverse event (SAE) code slots are sparsest at the cell level (16% of cells filled) (Figure 2).
+The fields cover history, metastatic sites, prior treatment, [ECOG](https://ecog-acrin.org/resources/ecog-performance-status/) (Oken et al., 1982) status, questionnaires, vital signs, and ECG — no images, genomics, or routine labs. Some are anonymized (`METALOC1`–`METALOC6` for metastatic sites, `RECSTATUS1`–`RECSTATUS3` for receptor status), so individual columns cannot always be read clinically. Completeness varies sharply: baseline and therapy fields cover essentially all patients (100%, with 98–100% of cells non-missing); questionnaires (77–78% of patients), ECG (81%), and prior-treatment records (52–63%) are sparser; serious adverse event (SAE) code slots are sparsest at the cell level (16% of cells filled) ([Figure 2](#figure-2)).
 
-![Figure 2. Data integrity by field group](/assets/posts/2027-01-01-two-coding-agents-three-blind-rounds-kaggle/figure-2-data-integrity.png)
+![Figure 2. Data integrity by field group](/assets/posts/2027-01-01-two-coding-agents-three-blind-rounds-kaggle/figure-2-data-integrity.png){:#figure-2}
 
 **Figure 2.** Data integrity by field group in the training set. Blue: share of patients with any record in the group. Grey: share of non-missing cells. Right-hand labels: column counts for wide coded groups, record counts for longitudinal tables.
 {: .note}
 
 ### 0.4 Two domains, one training domain
 
-Patients come from two study domains: a real-world registry (STUDYTYPE 2 in the data) and a clinical trial (STUDYTYPE 1 in the data). Below I call them the registry domain and the trial domain. The training set contains 1,146 patients, all from the registry. The hidden test set contains about 920 patients: roughly 574 registry patients (62.4%) and 346 trial patients (37.6%). The two [C-indices](https://scikit-survival.readthedocs.io/en/stable/user_guide/evaluating-survival-models.html) are averaged with equal weight, so the smaller trial domain contributes half the score (Figure 3).
+Patients come from two study domains: a real-world registry (STUDYTYPE 2 in the data) and a clinical trial (STUDYTYPE 1 in the data). Below I call them the registry domain and the trial domain. The training set contains 1,146 patients, all from the registry. The hidden test set contains about 920 patients: roughly 574 registry patients (62.4%) and 346 trial patients (37.6%). The two [C-indices](https://scikit-survival.readthedocs.io/en/stable/user_guide/evaluating-survival-models.html) are averaged with equal weight, so the smaller trial domain contributes half the score ([Figure 3](#figure-3)).
 
 In my view, that is the central difficulty. Local [cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html) on the training data estimates performance in the registry domain only. It cannot directly measure transfer to trial patients, whose eligibility, treatment, follow-up, and recording patterns may differ. The hidden trial-domain distribution was not observed in this experiment. In practice that means leaning on clinical priors and monotonicity constraints that should transfer across domains, and stress-testing models under simulated shift.
 
 This is a code competition: the downloadable test files contain only six sample patients (three per domain), enough to check file formats and run a notebook end to end. The roughly 920 hidden test patients' features are not released; Kaggle reruns the submitted notebook on them server-side. No test-versus-training feature comparison is possible.
 
-![Figure 3. Day-99 landmark timeline and the two study domains](/assets/posts/2027-01-01-two-coding-agents-three-blind-rounds-kaggle/figure-3-landmark-domains.png)
+![Figure 3. Day-99 landmark timeline and the two study domains](/assets/posts/2027-01-01-two-coding-agents-three-blind-rounds-kaggle/figure-3-landmark-domains.png){:#figure-3}
 
 **Figure 3.** (A) Timeline from prior history through Day 0 and the Day-99 landmark to post-landmark progression. (B) Set composition by domain with score weights, and the public/private leaderboard split of the test patients. Dark blue: registry. Gold: trial. Teal: public subset. Grey: private subset.
 {: .note}
 
 ### 0.5 A conventional approach
 
-A standard pipeline has four steps. First, [exploratory data analysis (EDA)](https://en.wikipedia.org/wiki/Exploratory_data_analysis) (Tukey, 1977) checks the outcome distribution, completeness, and univariate associations. Next, [feature engineering](https://en.wikipedia.org/wiki/Feature_engineering) aggregates the longitudinal records available by Day 99 into one cross-sectional row per patient: first, last, extreme, mean, slope, and change summaries; intervals since prior treatments; encoded categories; and missingness indicators where useful. Then model selection compares penalized [Cox](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x) (Cox, 1972) models, a stable linear baseline, with tree-based survival models for nonlinearities, often combined by rank fusion. Finally, local [cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html) guides feature, model, and weight choices, with limited leaderboard submissions as feedback (Figure 4A).
+A standard pipeline has four steps. First, [exploratory data analysis (EDA)](https://en.wikipedia.org/wiki/Exploratory_data_analysis) (Tukey, 1977) checks the outcome distribution, completeness, and univariate associations. Next, [feature engineering](https://en.wikipedia.org/wiki/Feature_engineering) aggregates the longitudinal records available by Day 99 into one cross-sectional row per patient: first, last, extreme, mean, slope, and change summaries; intervals since prior treatments; encoded categories; and missingness indicators where useful. Then model selection compares penalized [Cox](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x) (Cox, 1972) models, a stable linear baseline, with tree-based survival models for nonlinearities, often combined by rank fusion. Finally, local [cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html) guides feature, model, and weight choices, with limited leaderboard submissions as feedback ([Figure 4A](#figure-4)).
 
-On top of that standard loop, the two-domain scoring invites domain-specific handling. Because each test patient's domain is known and scoring is within domain, one option is routing — different feature sets or model weights for registry and trial patients, rather than a single model for both. With no labeled trial patients to learn from, the trial side could lean on clinical priors and monotonicity constraints that should transfer, keep features that stay populated and meaningful under trial recording, and treat simulated-shift validation — reweighting or subsampling the registry toward a trial-like population — as a stress test, not a measurement. External evidence can fill part of the gap: published eligibility criteria, baseline distributions, and prognostic factors from comparable ribociclib studies (Section 0.6) (Figure 4B).
+On top of that standard loop, the two-domain scoring invites domain-specific handling. Because each test patient's domain is known and scoring is within domain, one option is routing — different feature sets or model weights for registry and trial patients, rather than a single model for both. With no labeled trial patients to learn from, the trial side could lean on clinical priors and monotonicity constraints that should transfer, keep features that stay populated and meaningful under trial recording, and treat simulated-shift validation — reweighting or subsampling the registry toward a trial-like population — as a stress test, not a measurement. External evidence can fill part of the gap: published eligibility criteria, baseline distributions, and prognostic factors from comparable ribociclib studies (Section 0.6) ([Figure 4B](#figure-4)).
 
-![Figure 4. Conventional pipeline with a routing branch](/assets/posts/2027-01-01-two-coding-agents-three-blind-rounds-kaggle/figure-4-pipeline.png)
+![Figure 4. Conventional pipeline with a routing branch](/assets/posts/2027-01-01-two-coding-agents-three-blind-rounds-kaggle/figure-4-pipeline.png){:#figure-4}
 
 **Figure 4.** (A) Conventional pipeline: EDA, feature engineering, model selection, and cross-validation on the registry training domain. (B) Routing branch at prediction time. Dark blue: registry route. Gold: trial route.
 {: .note}
@@ -147,9 +147,9 @@ Neither launch post reported a Kaggle-style machine-learning score. The closest 
 
 ### 1.2 The actual protocol
 
-Each round followed the same cycle (Figure 5A): I set the rules and goals, Grok Bot turned my instruction into prompts and dispatched them, the two routes ran blind, each version froze before [Muse](https://muse.ai/join) (invite code Q6074K) submitted it on my behalf, and Grok Bot, [Muse](https://muse.ai/join), and I reviewed the result. The feedback came back to me, and I set the next instruction (Figure 5B). What follows adds only what the figure cannot show.
+Each round followed the same cycle ([Figure 5A](#figure-5)): I set the rules and goals, Grok Bot turned my instruction into prompts and dispatched them, the two routes ran blind, each version froze before [Muse](https://muse.ai/join) (invite code Q6074K) submitted it on my behalf, and Grok Bot, [Muse](https://muse.ai/join), and I reviewed the result. The feedback came back to me, and I set the next instruction ([Figure 5B](#figure-5)). What follows adds only what the figure cannot show.
 
-![Figure 5. Dispatch-and-review cycle and instructions by round](/assets/posts/2027-01-01-two-coding-agents-three-blind-rounds-kaggle/figure-5-protocol.png)
+![Figure 5. Dispatch-and-review cycle and instructions by round](/assets/posts/2027-01-01-two-coding-agents-three-blind-rounds-kaggle/figure-5-protocol.png){:#figure-5}
 
 **Figure 5.** (A) The dispatch-and-review cycle. (B) My instruction at each step, from background research through the three rounds reported here, V1–V3.
 {: .note}
@@ -158,18 +158,18 @@ Each round followed the same cycle (Figure 5A): I set the rules and goals, Grok 
 
 **Dispatch.** Grok Bot expanded those instructions into the ten prompts actually dispatched, five per route (V1, V2 plan, V2 EDA, V2 build, V3 build). The prompts were **not identical** (Appendix A; the full archive stays private): they differed in readable materials, diagnostic hints, and the leaderboard pattern each route was asked to explain. Prompt design is therefore itself a confounder, and outcomes cannot be attributed to the models alone as cleanly as the shared setup suggests. What was shared: the same data, Day-99 [landmark](https://pmc.ncbi.nlm.nih.gov/articles/PMC5711994/), scoring, and a Deep Research background report (disease and treatment background, the two-domain setup, literature priors, other competitors' experience), so V1 was not built from the competition page alone. The report missed some public competitor work that already existed, which surfaced during V3; the 0.73 rerun in Section 2.3 was recorded after V3 froze, so it was not something the report overlooked at its original value.
 
-**Blind routes.** The intended isolation — same task to both routes, no looking at each other, external research opened only at V3 (Figure 5B) — was enforced unevenly:
+**Blind routes.** The intended isolation — same task to both routes, no looking at each other, external research opened only at V3 ([Figure 5B](#figure-5)) — was enforced unevenly:
 
 - **Mutual blindness, V1 gap.** Codex's prompt stated the prohibition explicitly; Claude's did not, and allowed reading the whole project directory. Codex's V1 also froze while Claude was still running, leaving a leakage path. I found no evidence leakage occurred, but complete access logs are unavailable, so V1 blinding is intended rather than proven. From V2, both routes were explicitly barred from each other's work.
 - **External research, one exception.** It was restricted in V1–V2 (explicit only from V2), but during V2 diagnosis Claude read the public repository [ajuarez93/kaggle](https://github.com/ajuarez93/kaggle/tree/b5b21cf089c43daeb7fdf0e5518c66ffc48175da) before external research opened. It then excluded some overlapping directions in implementation and did not revisit them, as far as the records show; Codex read no external competition repository in V2. That broke external isolation — separate from the V1 gap — and the round was retained with that qualification.
 
-**Review and feedback.** Neither route submitted on its own; [Muse](https://muse.ai/join) submitted for me, under one shared allowance of at most three submissions per day. After each freeze, Grok Bot, [Muse](https://muse.ai/join), and I reviewed the recorded score and build, and the next instruction (Figure 5B) is what I decided from that review. After each round, I had Grok Bot tell each route its own score — and only its own. There was no repeated probing to tune weights, but public scores did shape the work: the V3 prompts set explicit targets (Claude: beat 0.70, break 0.71+; Codex: break out of 0.67 toward 0.71+), so scores were not sealed from later versions. The restraint had a reason: the public leaderboard covers about 35% of the hidden test set at two decimals, and adapting to it repeatedly risks fitting that subset rather than the remaining 65%. Public scores were coarse feedback between frozen versions, not a tuning signal. For each version, I recorded the local registry estimate, public score, development time (recorded build windows only, excluding some diagnosis and EDA — not total human or compute cost), feature and model choices, validation design, and external-information exposure.
+**Review and feedback.** Neither route submitted on its own; [Muse](https://muse.ai/join) submitted for me, under one shared allowance of at most three submissions per day. After each freeze, Grok Bot, [Muse](https://muse.ai/join), and I reviewed the recorded score and build, and the next instruction ([Figure 5B](#figure-5)) is what I decided from that review. After each round, I had Grok Bot tell each route its own score — and only its own. There was no repeated probing to tune weights, but public scores did shape the work: the V3 prompts set explicit targets (Claude: beat 0.70, break 0.71+; Codex: break out of 0.67 toward 0.71+), so scores were not sealed from later versions. The restraint had a reason: the public leaderboard covers about 35% of the hidden test set at two decimals, and adapting to it repeatedly risks fitting that subset rather than the remaining 65%. Public scores were coarse feedback between frozen versions, not a tuning signal. For each version, I recorded the local registry estimate, public score, development time (recorded build windows only, excluding some diagnosis and EDA — not total human or compute cost), feature and model choices, validation design, and external-information exposure.
 
 ## 2. Results
 
 ### 2.1 What each version was
 
-Three rounds were submitted, V1–V3, one version per route per round. The two routes shared a broad skeleton — Day-99 aggregation with [Cox](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x)-based rank fusion, selected mainly by local validation — and differed in how they spent their effort (Table 1).
+Three rounds were submitted, V1–V3, one version per route per round. The two routes shared a broad skeleton — Day-99 aggregation with [Cox](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x)-based rank fusion, selected mainly by local validation — and differed in how they spent their effort ([Table 1](#table-1)).
 
 In V1 both submitted Cox/tree fusions: Claude over a wide 89-feature panel, Codex with penalized Cox and domain-aware validation. In V2 Claude pruned to 58 features and added monotonic constraints inside one member, while Codex engineered continuous recency-decay timing features and weighted a six-model fusion toward its linear members. In V3, with external research opened, both moved to domain-specific recipes: Claude restored wider panels and added a fixed literature score as one trial-domain vote, adapting public components; Codex dropped tree members from the submitted design and rejected a fixed literature offset that hurt its local estimates.
 
@@ -182,20 +182,21 @@ The contrast in approach was consistent across rounds. Claude traded time for wi
 | V3 | Wider panels restored; domain-specific ensembles; the V1 blend, the 207-column wide panel, and the fixed literature score were used for the trial domain only | Domain-specific ensembles; tree members dropped in the submitted design, local estimates still improving | Opened; adapted public code on the Claude route (Section 3.1); still barred from each other's work |
 
 **Table 1.** Version sequence.
+{:#table-1}
 {:.note}
 
 ### 2.2 Scores and build time
 
-Both routes' local registry estimates rose across the three versions, while public scores were flat to slightly down (Figure 6). Local values in the figure are matched-fold replay estimates within each route: Claude 0.640 → 0.645 → 0.659 and Codex 0.645 → 0.650 → 0.661. (For reference, the originally reported estimates were Claude 0.635 → 0.642 → 0.659 and Codex 0.645 → 0.650 → 0.661, using differing seed and fold sets across rounds.) Claude's public score moved 0.70 → 0.69 → 0.70 and Codex's 0.67 → 0.67 → 0.66, a same-round gap of 0.02–0.04.
+Both routes' local registry estimates rose across the three versions, while public scores were flat to slightly down ([Figure 6](#figure-6)). Local values in the figure are matched-fold replay estimates within each route: Claude 0.640 → 0.645 → 0.659 and Codex 0.645 → 0.650 → 0.661. (For reference, the originally reported estimates were Claude 0.635 → 0.642 → 0.659 and Codex 0.645 → 0.650 → 0.661, using differing seed and fold sets across rounds.) Claude's public score moved 0.70 → 0.69 → 0.70 and Codex's 0.67 → 0.67 → 0.66, a same-round gap of 0.02–0.04.
 
-![Figure 6. Local estimates, public scores, and build time by round](/assets/posts/2027-01-01-two-coding-agents-three-blind-rounds-kaggle/figure-6-trajectories.png)
+![Figure 6. Local estimates, public scores, and build time by round](/assets/posts/2027-01-01-two-coding-agents-three-blind-rounds-kaggle/figure-6-trajectories.png){:#figure-6}
 
 **Figure 6.** (A) Local registry estimate by round, matched-fold replay within each route. (B) Public-leaderboard display score by round. (C) Recorded build time by round, in minutes. Dark blue: Claude. Gold: Codex.
 {: .note}
 
 Because the local protocols and public subset measure different things, the trajectories are a record, not a direct estimate of hidden-domain performance.
 
-Codex's recorded build windows were shorter in every round (Figure 6C): about 46 minutes in total against Claude's 3 hours 5 minutes, excluding some diagnosis and EDA work. Part of Claude's V1 time was broader evaluation scope, including an estimated extra hour of [TabPFN v2](https://pubmed.ncbi.nlm.nih.gov/39780007/) (Hollmann et al., 2025) [cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html) on CPU; that estimate was not independently timed and should not simply be subtracted. Both routes finished three versions within one day; the sixth public score followed the next day after a submission-limit delay.
+Codex's recorded build windows were shorter in every round ([Figure 6C](#figure-6)): about 46 minutes in total against Claude's 3 hours 5 minutes, excluding some diagnosis and EDA work. Part of Claude's V1 time was broader evaluation scope, including an estimated extra hour of [TabPFN v2](https://pubmed.ncbi.nlm.nih.gov/39780007/) (Hollmann et al., 2025) [cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html) on CPU; that estimate was not independently timed and should not simply be subtracted. Both routes finished three versions within one day; the sixth public score followed the next day after a submission-limit delay.
 
 ### 2.3 Public coordinates
 
@@ -203,13 +204,13 @@ At V1 submission (26 December 2026), the public leaderboard top was about 0.82 a
 
 In V3, Claude found [zikuanqi's public experiment log](https://github.com/zikuanqi/Novartis-Breast-Cancer-Progression-Prediction/blob/a6a8ac936eb404af2cfe9c8bc08eb9d7417e7458/reports/EXPERIMENTS.md). The [kalidenaiarys recipe](https://www.kaggle.com/code/kalidenaiarys/novartis-clinical-cox-the-0-80-lb-experiment?scriptVersionId=388319191) that zikuanqi later reran to a public 0.73 was already public, but the rerun result entered the log only after V3 had frozen; Claude adapted other public components and did not rerun that recipe itself.
 
-Our six public scores, 0.66–0.70, sat below that 0.73 reference and below the roughly 0.71 recorded around rank 1,000. This was a three-round comparison record; although the V3 prompts set explicit public-score targets (Section 1.2), there was no repeated submission probing to tune weights. Public scores cover only about 35% of the hidden test at two decimals (Figure 3B).
+Our six public scores, 0.66–0.70, sat below that 0.73 reference and below the roughly 0.71 recorded around rank 1,000. This was a three-round comparison record; although the V3 prompts set explicit public-score targets (Section 1.2), there was no repeated submission probing to tune weights. Public scores cover only about 35% of the hidden test at two decimals ([Figure 3B](#figure-3)).
 
 ## 3. What each route did
 
 ### 3.1 Claude
 
-Claude began with 89 features, chosen by group from the Deep Research priors before modelling (Table 2), and an equal-weight, within-domain rank fusion of [ridge](https://doi.org/10.1080/00401706.1970.10488634) [Cox](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x), depth-2 [CatBoost](https://arxiv.org/abs/1706.09516) [Cox](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x), and [ExtraTrees](https://doi.org/10.1007/s10994-006-6226-1) fitted to martingale residuals. It evaluated [TabPFN v2](https://pubmed.ncbi.nlm.nih.gov/39780007/) but did not adopt it: the estimated gain was about 0.001, below its preset 0.003 threshold for the added deployment cost.
+Claude began with 89 features, chosen by group from the Deep Research priors before modelling ([Table 2](#table-2)), and an equal-weight, within-domain rank fusion of [ridge](https://doi.org/10.1080/00401706.1970.10488634) [Cox](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x), depth-2 [CatBoost](https://arxiv.org/abs/1706.09516) [Cox](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x), and [ExtraTrees](https://doi.org/10.1007/s10994-006-6226-1) fitted to martingale residuals. It evaluated [TabPFN v2](https://pubmed.ncbi.nlm.nih.gov/39780007/) but did not adopt it: the estimated gain was about 0.001, below its preset 0.003 threshold for the added deployment cost.
 
 In V2 it pruned the panel from 89 to 58 features, removed [ExtraTrees](https://doi.org/10.1007/s10994-006-6226-1), and combined early-weighted [ridge](https://doi.org/10.1080/00401706.1970.10488634) [Cox](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x), [CatBoost](https://arxiv.org/abs/1706.09516) [Cox](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x), and [XGBoost](https://arxiv.org/abs/1603.02754) [Cox](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x). Monotonic constraints were applied only inside the [XGBoost](https://arxiv.org/abs/1603.02754) member. They covered variables such as [ECOG](https://ecog-acrin.org/resources/ecog-performance-status/), grade, metastatic-site count, and anonymized site and receptor indicators. One variable sometimes described as treatment-line count was only a proxy based on a prior-medication setting code; it did not actually count lines of therapy.
 
@@ -221,7 +222,7 @@ The costs were time and a V2 public-score dip from 0.70 to 0.69. The record does
 
 ### 3.2 Codex
 
-Codex emphasized continuous time features and engineering checks. Unlike Claude's prior-fixed 89-feature panel, Codex selected its features by nested-group ablation under repeated cross-validation (Table 2). Here too the prompt suggested part of the direction: the V2 brief named the masking fix (masking questionnaire/safety fields to simulate trial-like recording) and the recency features, while Codex itself found that the earlier masking step had not changed any selected model input. V2 added exponential recency-decay summaries for prior medication, radiotherapy, and surgery timing, and folded same-day records within the Day-99 window. Its six-model rank fusion was weighted **2:2:1:1:1:1**, not a simple average: two interval [Cox](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x) models carried the largest weights, followed by pairwise logistic regression, a third interval [Cox](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x) model, and two [ExtraTrees](https://doi.org/10.1007/s10994-006-6226-1) members. Linear members therefore carried most of the weight.
+Codex emphasized continuous time features and engineering checks. Unlike Claude's prior-fixed 89-feature panel, Codex selected its features by nested-group ablation under repeated cross-validation ([Table 2](#table-2)). Here too the prompt suggested part of the direction: the V2 brief named the masking fix (masking questionnaire/safety fields to simulate trial-like recording) and the recency features, while Codex itself found that the earlier masking step had not changed any selected model input. V2 added exponential recency-decay summaries for prior medication, radiotherapy, and surgery timing, and folded same-day records within the Day-99 window. Its six-model rank fusion was weighted **2:2:1:1:1:1**, not a simple average: two interval [Cox](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x) models carried the largest weights, followed by pairwise logistic regression, a third interval [Cox](https://doi.org/10.1111/j.2517-6161.1972.tb00899.x) model, and two [ExtraTrees](https://doi.org/10.1007/s10994-006-6226-1) members. Linear members therefore carried most of the weight.
 
 It also built simulated study-shift stress tests, then added stronger pressure scenarios. Those proxies were derived from registry patients; they were not measurements on hidden trial patients.
 
@@ -229,7 +230,7 @@ In V3 Codex used separate domain recipes and removed tree members from the submi
 
 ### 3.3 Side-by-side comparison
 
-Design choices and costs differ by route (Table 2).
+Design choices and costs differ by route ([Table 2](#table-2)).
 
 | Dimension | Claude | Codex |
 |---|---|---|
@@ -240,6 +241,7 @@ Design choices and costs differ by route (Table 2).
 | Main cost in this record | Slower; V2 public score dipped after several simultaneous changes | Local estimate rose while public score ended lower |
 
 **Table 2.** Design choices and costs by route.
+{:#table-2}
 {:.note}
 
 ### 3.4 Common ground
@@ -248,7 +250,7 @@ The first two rounds shared a broad skeleton: Day-99 aggregation plus Cox/tree r
 
 ## 4. Observations
 
-**Local and public trajectories diverged.** Both routes improved their reported local registry estimates across V1–V3, while public scores were flat to slightly down (Figure 6). Net across the three rounds, public display scores ended flat for Claude (0.70 → 0.70) and lower for Codex (0.67 → 0.66); the path was not monotone for Claude, whose local and public scores both rose from V2 to V3. With three sequential versions per route, that is an observation about this record, not a general law about [cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html), and it establishes no universal saturation level for the registry domain.
+**Local and public trajectories diverged.** Both routes improved their reported local registry estimates across V1–V3, while public scores were flat to slightly down ([Figure 6](#figure-6)). Net across the three rounds, public display scores ended flat for Claude (0.70 → 0.70) and lower for Codex (0.67 → 0.66); the path was not monotone for Claude, whose local and public scores both rose from V2 to V3. With three sequential versions per route, that is an observation about this record, not a general law about [cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html), and it establishes no universal saturation level for the registry domain.
 
 **Transfer choices deserve explicit budget.** When half the score comes from a domain absent from training, feature width and prior direction are decisions, not leftovers after local tuning. Both routes eventually made those decisions explicitly. Whether either set of choices helped on hidden trial patients remains unknown from the public totals.
 
@@ -268,7 +270,7 @@ One possible explanation is that the public-score gap arose mainly in the unseen
 
 `C(trial) ≈ 2 × public LB − C(registry, local)`.
 
-Under that assumption, the implied values are about 0.74–0.76 for Claude and 0.66–0.70 for Codex (Table 3).
+Under that assumption, the implied values are about 0.74–0.76 for Claude and 0.66–0.70 for Codex ([Table 3](#table-3)).
 
 | Round | Claude implied trial | Codex implied trial |
 |---|---:|---:|
@@ -277,6 +279,7 @@ Under that assumption, the implied values are about 0.74–0.76 for Claude and 0
 | V3 | 0.74 | 0.66 |
 
 **Table 3.** Implied trial scores if the public registry score equalled the local estimate. Local values are the same-fold replay estimates in Figure 6 (Claude 0.640, 0.645, 0.659; Codex 0.645, 0.650, 0.661).
+{:#table-3}
 {:.note}
 
 *Note.* Display rounding and any local-to-public registry difference move these values directly.
@@ -310,9 +313,9 @@ Independent domain-level scores would distinguish the domain-split explanations.
 
 **Few, rounded public observations.** Each route has three public display scores, shown to two decimals, from about 35% of the hidden test set. The versions share patients, prompts, and historical decisions; they are not independent repetitions, and I have no paired uncertainty estimate for the Claude–Codex difference (Section 5.1).
 
-**Domain scores were not measured.** The trial values in Table 3 are arithmetic scenarios based on replacing unknown public registry performance with local estimates. They are not domain measurements and cannot locate the source of the public gap.
+**Domain scores were not measured.** The trial values in [Table 3](#table-3) are arithmetic scenarios based on replacing unknown public registry performance with local estimates. They are not domain measurements and cannot locate the source of the public gap.
 
-**Local protocols differed.** Claude averaged scores across five repetitions of [five-fold cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html); Codex used three repetitions and scored pooled out-of-fold rankings within each repetition. Stratification, seeds, and simulated-domain definitions also differed, and the originally reported local estimates used different seed or fold sets across rounds, which is why Figure 6 uses matched-fold replay values. Local scores support within-route trajectory descriptions, not a precise cross-route ranking of registry-domain ability.
+**Local protocols differed.** Claude averaged scores across five repetitions of [five-fold cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html); Codex used three repetitions and scored pooled out-of-fold rankings within each repetition. Stratification, seeds, and simulated-domain definitions also differed, and the originally reported local estimates used different seed or fold sets across rounds, which is why [Figure 6](#figure-6) uses matched-fold replay values. Local scores support within-route trajectory descriptions, not a precise cross-route ranking of registry-domain ability.
 
 **Prompts and external exposure differed.** The ten prompts were written and dispatched by Grok Bot and were not identical. V1 mutual blinding was intended but unevenly enforced — explicit for Codex, not written into Claude's prompt, which could read the whole project directory — with no evidence of leakage and no complete access logs; both routes were explicitly barred from each other's work from V2 onward. Readable materials, hints, and diagnostic questions differed by route and round. The shared background report already contained competitor experience; Claude read a public competition repository during V2 diagnosis; V3 opened external research. V1–V2 therefore should not be called purely isolated modeling, and V3 was not blind to public information — including adapted public code on the Claude route — although the routes were barred from each other's work.
 
@@ -334,7 +337,7 @@ Independent domain-level scores would distinguish the domain-split explanations.
 
 ## Appendix A. Prompts
 
-Appendix A summarizes how the ten prompts differed — five dispatches for Claude and five for Codex, all written and dispatched by Grok Bot. The full prompt archive is not published: it contains operational instructions, private paths, and repository details, so only this asymmetry table is released (Table A1).
+Appendix A summarizes how the ten prompts differed — five dispatches for Claude and five for Codex, all written and dispatched by Grok Bot. The full prompt archive is not published: it contains operational instructions, private paths, and repository details, so only this asymmetry table is released ([Table A1](#table-a1)).
 
 | Stage | Main asymmetry to disclose |
 |---|---|
@@ -345,6 +348,7 @@ Appendix A summarizes how the ten prompts differed — five dispatches for Claud
 | V3 build | Claude was asked to explain 0.70 → 0.69 with an explicit target to beat 0.70 and break 0.71+; Codex was asked to explain 0.67 → 0.67, why five stress tests had not translated, and to break out of 0.67 toward 0.71+. External research was open to both. |
 
 **Table A1.** Prompt asymmetries by stage.
+{:#table-a1}
 {:.note}
 
 No pair was word-for-word identical. Supplementary messages, session configuration, tool permissions, call counts, and compute budgets were not fully preserved, so the prompts alone do not guarantee exact reproduction.
